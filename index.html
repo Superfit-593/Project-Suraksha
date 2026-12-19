@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Suraksha: BHB Foundation × Supershyft (Copy)</title>
+<meta name="claude:search" content="An interactive slide deck for Project Suraksha, a Bio-AI preventive health screening program for the Indian Armed Forces at five stations. Viewers page through slides, tap stations to zoom a map of India, and open test categories and camp case studies. White with Supershyft crimson accents, photos from past camps, and phone and laptop screenshots of the Supershyft app and unit health dashboard. One continuous scrolling page; key sections step through their options on their own.">
+<style>
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dm-sans-ext.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+20A0-20C0}
+:root{color-scheme:light;--forest:#063533;--deep:#042624;--mid:#0d4a47;--red:#CC203B;--teal:#99D8E3;--amber:#E3B34D;--orange:#E8813A;--paper:#fff;--soft:#F3F3F4;--ink:#063533;--mut:#48625f;--line:#d9e1e0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+img{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* header and footer */
+header,footer{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;background:#fff}
+header{top:0;height:72px;padding:0 24px;border-bottom:1px solid var(--line);gap:8px}
+footer{bottom:0;height:50px;padding:0 16px;border-top:1px solid var(--line)}
+.pair{display:flex;align-items:center;gap:22px;flex:none}
+.pair img{height:52px;width:auto;object-fit:contain;flex:none}
+.pair i{width:1px;height:34px;background:#b9c6c4;flex:none}
+header .t{flex:1;text-align:center;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:0;background:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--soft)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header .ib{width:72px;height:54px;align-content:center;gap:3px}header .ib span{font-size:12px;line-height:1.2;font-weight:500;white-space:nowrap}
+#ctr{flex:1;text-align:center;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+#nx{background:var(--red);color:#fff}#nx:hover{background:#a9182f}
+#pv:disabled,#nx:disabled{opacity:.35;cursor:default}
+/* stage */
+#vp{position:fixed;top:72px;bottom:50px;left:0;right:0;overflow:hidden;background:#fff}
+#vp.dk{background:var(--forest)}
+#stage{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+.s{position:absolute;inset:0;background:#fff;padding:44px 60px 36px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overflow:hidden}
+.s.on{opacity:1;visibility:visible}
+.s.dk{background:var(--forest);color:#fff;--mut:#b5cbc9;--line:#24524f}
+.h{font-weight:700;letter-spacing:-.03em;font-size:46px;line-height:1.06;text-wrap:balance}
+.nb{white-space:nowrap}.lead{text-wrap:pretty;font-size:18px;color:var(--mut);max-width:66ch;margin-top:12px}
+.sub{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.sm{font-size:14px;color:var(--mut)}
+.btn{border:0;background:var(--red);color:#fff;font-weight:700;font-size:15px;border-radius:8px;padding:11px 18px;min-height:44px}
+.btn:hover{background:#a9182f}
+.cut{object-fit:cover;width:100%;height:100%;border-radius:10px}
+</style>
+<style>.pair img[src*=bhb]{height:46px}.plate .pair img[src*=bhb]{height:88px}@media(max-width:760px){header .pair img[src*=bhb]{height:36px}.plate .pair img[src*=bhb]{height:50px}.plate .pair img{height:64px!important}.plate .pair img[src*=bhb]{height:50px!important}}</style>
+</head>
+<body>
+<header>
+  <div class="pair"><img src="img/c-army.png" alt="Indian Army"><i></i><img src="img/ss-red.png" alt="Supershyft"></div>
+  <div class="t">Project Suraksha</div>
+  <button class="ib" id="bp" type="button" title="Help: tips for this slide (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M9 15c0-1.6-.7-2.5-1.6-3.5a6 6 0 1 1 9.2 0C15.700 12.500 15 13.400 15 15z"/></svg><span>Help</span></button>
+  <button class="ib" id="bg" type="button" title="Page no.: see all slides (G)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Page no.</span></button>
+  <button class="ib" id="bf" type="button" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+</header>
+
+<div id="vp"><div id="stage">
+
+<style>
+.cv{padding:0}
+.cv .ph{position:absolute;right:0;top:0;width:700px;height:100%;object-fit:cover;object-position:74% 50%;clip-path:polygon(120px 0,100% 0,100% 100%,0 100%)}
+.cv .in{position:relative;width:650px;height:100%;padding:56px 0 48px 60px;display:flex;flex-direction:column}
+.plate{display:inline-flex;align-self:flex-start;background:#fff;border-radius:12px;padding:18px 30px}
+.plate .pair{gap:34px}.plate .pair img{height:104px}.plate .pair i{height:72px}
+.cv h1{font-size:88px;line-height:.96;letter-spacing:-.045em;font-weight:700;margin-top:44px}
+.cv .p{font-size:22px;line-height:1.4;color:#dbe8e7;margin-top:20px;max-width:24em;padding-right:60px}
+.nums{display:flex;gap:40px;margin-top:auto}
+.nums b{display:block;font-size:42px;line-height:1;letter-spacing:-.03em}
+.nums span{font-size:15px;color:var(--teal)}
+</style>
+<section class="s dk cv" data-title="Project Suraksha" data-notes="Introduce the program in one line: a Bio-AI preventive health program for the Indian Armed Forces, across five stations.">
+  <img class="ph" src="img/firoz2.jpg" alt="Army personnel at the Bio-AI preventive camp in Firozpur">
+  <div class="in">
+    <div class="plate"><div class="pair"><img src="img/c-army.png" alt="Indian Army"><i></i><img src="img/ss-red.png" alt="Supershyft"></div></div>
+    <h1>Project <span class="r">Suraksha</span></h1>
+    <p class="p">A comprehensive Bio-AI wellness program built for the Indian Armed Forces, delivered by Supershyft.</p>
+    <div class="nums"><div><b>1,080</b><span>personnel</span></div><div><b>5</b><span>stations</span></div><div><b>79</b><span>clinical parameters</span></div></div>
+  </div>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:1fr 420px;gap:56px;flex:1}
+.ab .h{font-size:58px}
+.ab .lead{font-size:20px;max-width:32em}
+.ab3{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:auto}
+.ab3>div{padding:18px 20px 0 0}.ab3>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.ab3 b{display:block;font-size:46px;line-height:1.05;letter-spacing:-.03em;color:var(--red)}
+.ab3 span{display:block;font-size:15px;color:var(--mut);margin-top:6px;line-height:1.4}
+.wd{background:var(--forest);color:#fff;border-radius:12px;padding:28px 30px}
+.wd .k{font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.wd li{padding:13px 0;border-bottom:1px solid #24524f;line-height:1.35}.wd li:last-child{border:0}
+.wd li b{display:block;font-size:19px}.wd li span{display:block;color:#b5cbc9;font-size:15.5px;margin-top:3px}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr);gap:26px}.ab3{grid-template-columns:minmax(0,1fr);margin-top:26px}.ab3>div,.ab3>div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="s" data-title="Introducing Supershyft" data-notes="Who we are in one minute: a preventive health company built on our own Bio-AI engine.">
+  <div class="ab">
+    <div style="display:flex;flex-direction:column">
+      <h2 class="h">Introducing Supershyft</h2>
+      <p class="lead">Supershyft is a preventive health company. We convert blood biomarkers and lifestyle inputs into predictive health intelligence, so risk is seen and acted on before it becomes disease.</p>
+      <p class="lead">Because every person deserves to know what their body is saying before it breaks down.</p>
+      <div class="ab3">
+        <div><b>88+</b><span>blood biomarkers analysed, against the standard 15 to 20</span></div>
+        <div><b>25 yrs</b><span>of metabolic research behind Bio-AI, backed by IIT Bombay</span></div>
+        <div><b>8+</b><span>metabolic conditions risk scored before symptoms appear</span></div>
+      </div>
+    </div>
+    <div class="wd"><p class="k">What we do</p><ul>
+      <li><b>On-site Bio-AI health camps</b><span>Blood collection for every participant, in a single visit.</span></li>
+      <li><b>Bio-AI reports and risk profiles</b><span>Each person gets a personalised disease risk profile.</span></li>
+      <li><b>Doctor and nutritionist consultations</b><span>1:1 guidance to act on every report.</span></li>
+      <li><b>Monitoring and retesting</b><span>Progress tracked over time, not one-off screening.</span></li>
+      <li><b>Consolidated leadership reports</b><span>A clear health picture for the whole unit.</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<style>
+.ba{display:grid;grid-template-columns:1fr 440px;gap:50px;flex:1;margin-top:24px}
+.p4{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;align-content:start}
+.p4 div{border-top:2px solid var(--red);padding-top:12px}
+.p4 b{display:block;font-size:20px;letter-spacing:-.01em}
+.p4 span{display:block;font-size:16px;color:#cfe0de;margin-top:6px;line-height:1.45}
+.rp{display:grid;gap:12px;align-content:start}
+.rp>div{border-radius:10px;padding:20px 22px;border:1px solid #2d605d}
+.rp>div+div{background:#fff;color:var(--ink);border-color:#fff}
+.rp h3{font-size:22px;letter-spacing:-.02em}.rp p{font-size:15.5px;color:#b5cbc9;margin-top:4px}.rp>div+div p{color:var(--mut)}
+.rp ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.rp li{font-size:14px;border-radius:5px;padding:5px 10px;background:#0f4643}.rp>div+div li{background:var(--soft);font-weight:600}
+@media(max-width:760px){.ba,.p4{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<section class="s dk" data-title="What is Bio-AI?" data-notes="Bio-AI is our own engine, not a generic chatbot. It reads all the markers together and predicts risk before values cross diagnostic thresholds.">
+  <h2 class="h">What is <span class="nb">Bio-AI</span>?</h2>
+  <p class="lead">Bio-AI is Supershyft's proprietary health intelligence engine. It reads 88+ blood biomarkers together, finds patterns across millions of biological correlations, and predicts disease risk before values cross diagnostic thresholds.</p>
+  <div class="ba">
+    <div class="p4">
+      <div><b>Proprietary engine</b><span>Built in house over 25 years on data from 800,000+ Indians. Not built on ChatGPT, Claude or any generic language model.</span></div>
+      <div><b>Deep biomarker intelligence</b><span>88+ parameters read together, against the 15 to 20 in a standard check up.</span></div>
+      <div><b>Built for Indian bodies</b><span>India specific reference ranges, validated on 75,000+ health profiles.</span></div>
+      <div><b>Learns with experts</b><span>Improves continuously under medical expert oversight, backed by IIT Bombay research.</span></div>
+    </div>
+    <div class="rp">
+      <div><h3>Reactive healthcare</h3><p>Treats disease only after symptoms appear and damage is done.</p><ul><li>Symptom driven diagnosis</li><li>Generic population averages</li><li>High cost intervention</li></ul></div>
+      <div><h3>Proactive healthcare with Bio-AI</h3><p>Predicts metabolic risk before disease develops.</p><ul><li>Bio-AI risk prediction</li><li>Personalised biomarkers</li><li>Early lifestyle correction</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pc{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:auto;height:390px}
+.pc>div{background:var(--soft);border-radius:12px;padding:26px 22px;display:flex;flex-direction:column}
+.pc>div:last-child{background:var(--forest);color:#fff;--mut:#b5cbc9}
+.pc i{font-style:normal;font-weight:700;font-size:56px;letter-spacing:-.04em;color:var(--red);line-height:1}.pc>div:last-child i{color:var(--teal)}
+.pc b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:auto}
+.pc span{display:block;font-size:16.5px;color:var(--mut);margin-top:8px;line-height:1.45}
+@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr);height:auto;margin-top:26px}.pc b{margin-top:16px}}
+</style>
+<section class="s" data-title="Our process" data-notes="Five steps, from one blood collection to tracked improvement over time.">
+  <h2 class="h" style="font-size:58px">Our process</h2>
+  <p class="lead">From one blood collection to a personal health roadmap for every soldier, and a clear picture for the unit.</p>
+  <div class="pc">
+    <div><i>01</i><b>Diagnose</b><span>Comprehensive blood testing from a single collection on site.</span></div>
+    <div><i>02</i><b>Interpret</b><span>Bio-AI turns results into insights and a risk profile for each person.</span></div>
+    <div><i>03</i><b>Personalise</b><span>Nutrition, fitness and lifestyle plans built around each person's biology.</span></div>
+    <div><i>04</i><b>Support</b><span>1:1 consultations with doctors and nutritionists to act on the report.</span></div>
+    <div><i>05</i><b>Track</b><span>Retesting and progress tracking to confirm the change over time.</span></div>
+  </div>
+</section>
+
+<style>
+.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:26px}
+.lg div{flex:0 0 180px;height:110px;background:#fff;border-radius:10px;display:grid;place-items:center}
+.lg img{width:var(--w);height:auto;max-width:calc(100% - 36px)}
+</style>
+<section class="s dk" data-title="Organisations we've worked with" data-notes="Defence, public health and enterprise partners across our Bio-AI preventive health programs.">
+  <h2 class="h">Organisations we've worked with</h2>
+  <p class="lead" style="max-width:90ch">Trusted by defence formations, government bodies and enterprise partners across our Bio-AI preventive health programs.</p>
+  <div class="lg"><div><img src="img/c-forceone.png" alt="Force One" style="--w:69px"></div><div><img src="img/c-apollo.png" alt="Apollo Foundation" style="--w:81px"></div><div><img src="img/c-nvidia.png" alt="NVIDIA" style="--w:142px"></div><div><img src="img/c-lg.png" alt="LG" style="--w:111px"></div><div><img src="img/c-yrf.png" alt="Yash Raj Films" style="--w:55px"></div><div><img src="img/c-celebal.png" alt="Celebal Technologies" style="--w:128px"></div><div><img src="img/c-ddecor.png" alt="D&#39;Decor" style="--w:126px"></div><div><img src="img/c-monke.png" alt="Monk-E" style="--w:65px"></div><div><img src="img/c-snitch.png" alt="Snitch" style="--w:142px"></div><div><img src="img/c-shipyaari.png" alt="Shipyaari" style="--w:142px"></div><div><img src="img/c-scoopwhoop.png" alt="ScoopWhoop" style="--w:75px"></div><div><img src="img/c-basic.png" alt="BASIC" style="--w:137px"></div><div><img src="img/c-kleanfit.png" alt="Kleanfit" style="--w:123px"></div><div><img src="img/c-grayopus.png" alt="Gray Opus" style="--w:142px"></div><div><img src="img/c-earlyseed.png" alt="Earlyseed Ventures" style="--w:116px"></div><div><img src="img/c-finnet.png" alt="Finnet Media" style="--w:114px"></div><div><img src="img/c-wldd.png" alt="WLDD" style="--w:96px"></div><div><img src="img/c-aurum.png" alt="Aurum" style="--w:142px"></div><div><img src="img/c-mnco.png" alt="MN&amp;Co. Chartered Accountants" style="--w:142px"></div><div><img src="img/c-nitin.png" alt="Nitin J Shetty &amp; Co" style="--w:142px"></div><div><img src="img/c-lit.png" alt="LIT" style="--w:68px"></div></div>
+</section>
+
+<style>
+.th{display:grid;grid-template-columns:1fr 330px;gap:52px;flex:1}
+.th .h{font-size:60px;margin-bottom:22px}
+.th .lead+.lead{margin-top:14px}
+.tc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:auto;border-top:2px solid var(--ink)}
+.tc>div{padding:18px 20px 0 0}.tc>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.tc b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.03em;color:var(--red)}
+.tc strong{display:block;font-size:17px;margin:4px 0}
+.tc p{font-size:15px;color:var(--mut);line-height:1.45}
+.th>img{height:640px}
+</style>
+<section class="s" data-title="From blood test to battle readiness" data-notes="The thesis: one blood collection per soldier becomes a readiness picture for the Commanding Officer.">
+  <div class="th">
+    <div style="display:flex;flex-direction:column">
+      <h2 class="h">From blood test to battle readiness</h2>
+      <p class="lead">We will not just be conducting routine health camps. We will be transforming personnel wellbeing into a data-driven, Bio-AI powered readiness program.</p>
+      <p class="lead">Each soldier receives a clinically comprehensive Bio-AI health screening: predicting disease risk, scoring physical and metabolic readiness, and delivering consolidated insights that help Commanding Officers deploy the fittest personnel with confidence.</p>
+      <div class="tc">
+        <div><b>1,080</b><strong>personnel, 5 stations</strong><p>Kashmir, Chandigarh, Bareilly, Firozpur and Delhi.</p></div>
+        <div><b>CO</b><strong>battalion reports</strong><p>Readiness scoring sent directly to the Commanding Officer.</p></div>
+        <div><b>79</b><strong>clinical parameters</strong><p>One single blood collection per soldier, processed through Bio-AI.</p></div>
+      </div>
+    </div>
+    <img class="cut" src="img/firoz1.jpg" alt="Blood collection at the Firozpur Army camp" style="object-position:40% 60%">
+  </div>
+</section>
+
+<style>
+.hc{display:grid;grid-template-columns:520px 1fr;gap:56px;flex:1;margin-top:26px}
+.hb{display:grid;gap:32px;align-content:start}
+.hb .r span{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.hb .r b{font-size:26px;letter-spacing:-.02em}
+.hb .tr{height:20px;background:#0f4643;margin-top:8px;border-radius:3px}.hb .tr i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.hb .r:first-child .tr i{background:var(--red)}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rk button{border:1px solid #2d605d;background:none;border-radius:8px;text-align:left;padding:14px 18px;font-weight:600;font-size:18px;min-height:68px}
+.rk button:hover{border-color:var(--teal)}
+.rk button.on{background:#fff;color:var(--ink);border-color:#fff}
+.rd{margin-top:18px;border-top:2px solid var(--red);padding-top:18px;min-height:150px}
+.rd h3{font-size:34px;letter-spacing:-.025em}.rd p{font-size:21px;color:#dbe8e7;margin-top:8px;max-width:34em}
+</style>
+<section class="s dk" data-title="Health challenges facing our forces" data-notes="Walk through the four prevalence figures, then tap the risk that matters most to the audience.">
+  <h2 class="h">Health challenges facing our forces</h2>
+  <p class="lead">Published research and field data point to a consistent set of health risks among serving Army personnel, driven by duty conditions, diet and stress.</p>
+  <div class="hc">
+    <div><div class="hb" id="hb"></div><p class="sm" style="margin-top:24px">2,956 Armed Forces personnel participated in this study. Bars are drawn on a scale of 0 to 20%.</p></div>
+    <div><div class="rk" id="rk"></div><div class="rd" id="rd" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<style>
+.bn{display:grid;grid-template-columns:1fr 420px;grid-template-rows:minmax(0,1fr);gap:52px;flex:1;margin-top:22px;min-height:0}
+.bn img{height:100%;min-height:0}
+.bl li{display:grid;grid-template-columns:54px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.bl li:first-child{border-top:2px solid var(--ink)}
+.bl i{font-style:normal;font-weight:700;font-size:28px;color:var(--red);line-height:1.1;grid-row:span 2}
+.bl b{font-size:20px;letter-spacing:-.01em}.bl span{font-size:16px;color:var(--mut);line-height:1.4}
+@media(max-width:760px){.bn{grid-template-columns:minmax(0,1fr);gap:24px}.bn img{height:240px}}
+</style>
+<section class="s" data-title="Benefits for the forces" data-notes="What the Commanding Officer gets: early detection, readiness, and a data driven basis for deployment.">
+  <h2 class="h">Improving mission readiness through health intelligence</h2>
+  <p class="lead">Bio-AI produces consolidated health intelligence that gives Commanding Officers a data driven basis for deployment decisions.</p>
+  <div class="bn">
+    <ul class="bl">
+      <li><i>01</i><b>Early risk detection</b><span>Metabolic and cardiac risks identified before symptoms appear, while still reversible.</span></li>
+      <li><i>02</i><b>Improved readiness</b><span>Physical condition tracked and optimised for deployment capability.</span></li>
+      <li><i>03</i><b>Data driven decisions</b><span>A scientific basis for personnel deployment and rotation.</span></li>
+      <li><i>04</i><b>Reduced medical burden</b><span>Lower long term hospitalisation and treatment costs.</span></li>
+      <li><i>05</i><b>Higher morale</b><span>Proactive care shows a visible commitment to soldier welfare.</span></li>
+    </ul>
+    <img class="cut" src="img/delhi1.jpg" alt="Screening consultation at the Delhi Army camp">
+  </div>
+</section>
+
+<style>
+.pd{display:grid;grid-template-columns:690px 1fr;gap:44px;margin-top:22px;align-items:center}
+.pd img{width:690px;height:auto}
+.st5{display:grid;grid-template-columns:repeat(5,1fr);margin-top:auto;position:relative}
+.st5::before{content:"";position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.st5 button{position:relative;border:0;background:none;text-align:left;padding:0 16px 0 0;font-size:16px;line-height:1.3;color:var(--mut);min-height:100px;display:block}
+.st5 i{display:grid;place-items:center;font-style:normal;font-weight:700;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #b9c6c4;margin-bottom:12px}
+.st5 button.on{color:var(--ink);font-weight:700}.st5 button.on i{background:var(--red);border-color:var(--red);color:#fff}
+.st5 button:hover i{border-color:var(--red)}
+.pdd h3{font-size:32px;line-height:1.12;letter-spacing:-.025em}.pdd p{font-size:19px;color:var(--mut);margin-top:12px}
+</style>
+<section class="s" data-title="Bio-AI wellness program design" data-notes="Tap the five stages in order. The end point is always the consolidated report to the CO.">
+  <h2 class="h">Bio-AI wellness program design</h2>
+  <p class="lead">Every insight is backed by science: structured knowledge, system biology and AI converge into a digital twin of each soldier's health.</p>
+  <div class="pd"><img src="img/bio.png" alt="Health inputs flow into a Bio-AI core, which produces health insights, consultations and targeted action"><div class="pdd" id="pdd" aria-live="polite"></div></div>
+  <div class="st5" id="st5"></div>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:400px 1fr;gap:60px;flex:1;align-items:center}
+.cmp table{width:100%;border-collapse:collapse;font-size:19px}
+.cmp th,.cmp td{padding:17px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp thead th{font-size:18px;border-bottom:2px solid var(--ink)}
+.cmp .us{background:var(--forest);color:#fff;font-weight:700;border-color:#24524f}
+.cmp thead .us{border-radius:10px 10px 0 0}
+.ok,.no{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.ok::before,.no::before{content:"";width:20px;height:20px;background:center/contain no-repeat}
+.ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2327b36a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M3 11l5 5L17 5'/%3E%3C/svg%3E")}
+.no::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23CC203B' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 4l12 12M16 4L4 16'/%3E%3C/svg%3E")}
+</style>
+<section class="s" data-title="Why Bio-AI over regular blood tests" data-notes="A regular test gives values. Bio-AI adds prediction, metabolic insight and interpretation.">
+  <div class="cmp">
+    <div><h2 class="h" style="font-size:52px">Why choose <span class="nb">Bio-AI</span> over regular blood tests?</h2><p class="lead">The same single blood collection, read as risk, metabolism and next steps.</p></div>
+    <table><thead><tr><th scope="col"><span class="sm">What you get</span></th><th scope="col" class="us">Supershyft</th><th scope="col">Other brands</th></tr></thead><tbody id="cmp"></tbody></table>
+  </div>
+</section>
+
+<style>
+.so{display:grid;grid-template-columns:330px 1fr 262px;gap:44px;flex:1;margin-top:26px}
+.sl{display:grid;gap:0;align-content:start;border-top:1px solid var(--line)}
+.sl button{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:17px;font-weight:600;padding:11px 12px;min-height:52px;line-height:1.25}
+.sl button:hover{background:var(--soft)}.sl button.on{background:var(--forest);color:#fff}
+.sd h3{font-size:32px;letter-spacing:-.025em;line-height:1.12}.sd p{font-size:18px;color:var(--mut);margin-top:12px}
+.ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ft li{background:var(--soft);border-radius:6px;padding:7px 12px;font-size:15px;font-weight:500}
+.phn{border:7px solid #0a1514;border-radius:30px;overflow:hidden;height:468px;background:#0a1514}
+.phn img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:22px}
+.seg{display:flex;gap:6px;margin-top:10px}.seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;min-height:40px;font-size:14px;font-weight:600}.seg button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+</style>
+<section class="s" data-title="Personalized solutions" data-notes="Tap each support to show what a soldier receives after screening. The phone shows a sample app screen.">
+  <h2 class="h">Personalized solutions</h2>
+  <p class="lead">Supershyft personalizes health care plans, translating Bio-AI insights into hands-on support for every soldier.</p>
+  <div class="so">
+    <div class="sl" id="sl"></div>
+    <div style="display:flex;flex-direction:column"><div class="sd" id="sd" aria-live="polite"></div>
+      <div style="margin-top:auto"><p class="sub">Features of Bio-AI reports</p><ul class="ft"><li>Holistic health overview</li><li>Metabolic health score</li><li>Predictive power</li><li>Disease risk analysis</li><li>Actionable insights</li><li>Lifestyle analysis</li><li>Oxidative stress score</li></ul></div></div>
+    <div><div class="phn"><img id="phi" src="img/m/app-home.webp" alt="Sample Supershyft app screen"></div><div class="seg" id="seg"><button type="button" class="on" data-i="app-home">Home</button><button type="button" data-i="app-risk-list">Risk analysis</button></div></div>
+  </div>
+</section>
+
+<style>
+.ap{display:grid;grid-template-columns:400px 1fr;gap:30px;flex:1;align-items:center}
+.apt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.apt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:600;font-size:16px}
+.apt button:hover{border-color:var(--red)}
+.apt button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(204,32,59,.25)}
+.apt.v{flex-direction:column}.apt.v button{text-align:left;border-radius:14px;padding:12px 18px}
+.apd{font-size:18px;color:var(--mut);margin-top:16px;min-height:84px;line-height:1.5}
+.phs{display:flex;gap:22px;justify-content:center;align-items:center}
+.phs figure{width:196px;text-align:center}.phs figure:nth-child(2){width:226px}
+.ph2{border:6px solid #111;border-radius:30px;overflow:hidden;background:#111;aspect-ratio:960/1800;box-shadow:0 22px 44px rgba(33,37,41,.18)}
+.ph2 img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.phs figcaption{font-size:15px;font-weight:600;margin-top:12px}
+.lp{display:grid;grid-template-columns:1fr 300px;gap:40px;flex:1;align-items:center;margin-top:14px}
+.lap{width:680px;justify-self:center}
+.scr{border:10px solid #1d1d1f;border-bottom-width:14px;border-radius:16px 16px 0 0;aspect-ratio:16/10;background:#f5f5f7;overflow:hidden}
+.scr img{width:100%;height:100%;object-fit:contain}
+.lap i{display:block;height:14px;margin:0 -36px;background:linear-gradient(#e2e2e7,#b9b9c0);border-radius:0 0 16px 16px;box-shadow:0 18px 30px rgba(33,37,41,.14)}
+@media(max-width:760px){.ap,.lp{grid-template-columns:minmax(0,1fr)}.phs{gap:10px}.phs figure,.phs figure:nth-child(2){width:31%}.ph2{border-width:4px;border-radius:18px}.ph2 img{border-radius:14px}.lap{width:100%}.lap i{margin:0 -12px}.phs figcaption{font-size:13px}}
+</style>
+<section class="s" data-title="The Supershyft app" data-notes="Tap Book, Understand and Act to walk through the soldier's journey in the app, screen by screen.">
+  <div class="ap">
+    <div><h2 class="h">The whole journey in one app</h2><p class="lead">From camp booking to doctor follow up, every soldier sees their own health in one place.</p><div class="apt" id="apt"></div><p class="apd" id="apd" aria-live="polite"></p></div>
+    <div class="phs" id="phs"></div>
+  </div>
+</section>
+
+<section class="s" data-title="Unit health dashboard" data-notes="The Commanding Officer's view: unit level health intelligence, with no individual's personal health data exposed.">
+  <h2 class="h">A live health dashboard for the Commanding Officer</h2>
+  <p class="lead">Unit level health intelligence, without exposing any individual's personal health data.</p>
+  <div class="lp"><div class="lap"><div class="scr"><img id="hri" src="img/m/hr-top.webp" alt="Health dashboard overview"></div><i></i></div>
+    <div><div class="apt v" id="hrt"></div><p class="apd" id="hrd" aria-live="polite"></p></div></div>
+</section>
+
+<style>
+.rc{padding:0}
+.rc .g{display:grid;grid-template-columns:470px 1fr;height:100%}
+.rc .l{padding:36px 30px 26px 60px;display:flex;flex-direction:column}
+.rc .h{font-size:48px}
+.rc .lead{font-size:17px;margin-top:8px}
+.stn{margin-top:18px;border-top:1px solid #2d605d}
+.stn button{width:100%;border:0;border-bottom:1px solid #2d605d;background:none;text-align:left;padding:11px 14px;display:grid;grid-template-columns:1fr auto;align-items:baseline;min-height:52px}
+.stn button:hover{background:#0a403d}
+.stn b{font-size:21px;letter-spacing:-.01em}.stn em{font-style:normal;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.stn .d{grid-column:1/-1;font-size:15px;color:#4a5f5d;line-height:1.4;display:none;margin-top:2px}
+.stn button.on{background:#fff;color:var(--ink);border-color:#fff}.stn button.on em{color:var(--red)}.stn button.on .d{display:block}
+.rc .tot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:17px;font-weight:600}
+.rc .tot button{border:1px solid #4f7f7c;background:none;border-radius:6px;min-height:40px;padding:6px 14px;font-size:14px;font-weight:600}.rc .tot button:hover{border-color:#fff}
+.prj{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:auto;padding:0 14px}
+.prj b{font-size:28px;letter-spacing:-.02em;color:var(--amber);line-height:1.1;display:block}.prj span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+#mp{display:block;width:100%;height:100%;background:var(--deep)}
+#mp .st{fill:#1b5a56;stroke:#062e2c;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .35s}
+#mp .st.hs{cursor:pointer;fill:#34847e}#mp.pick .st.hs{fill:#23665f}#mp .st.hs:hover{fill:#419a93}
+#mp .st.cur,#mp.pick .st.cur{fill:#4a9d96}
+#mp .rg{fill:var(--amber);stroke:#062e2c;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .35s}
+#mp.pick .rg{fill:#8d9a6a}
+#mp .rg.cur,#mp.pick .rg.cur{fill:var(--red);stroke:#fff;stroke-width:2.5}
+#mp .pin{cursor:pointer}
+#mp .pin .o{fill:none;stroke:#fff;stroke-width:2;opacity:0}
+#mp .pin .c{fill:#fff;stroke:var(--deep);stroke-width:2}
+#mp .pin.cur .o{opacity:1;animation:pu 1.8s ease-out infinite}
+@keyframes pu{from{r:8px;opacity:.95}to{r:30px;opacity:0}}
+#mp text{font-family:"DM Sans",sans-serif;font-size:17px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#042624;stroke-width:5px;stroke-linejoin:round}
+#mp text.q{font-weight:500;font-size:14px}
+#mp.pick .pin:not(.cur){opacity:.6}
+#mp .pin.cur text.n{font-size:24px}#mp .pin.cur text.q{font-size:17px;fill:#ffd7dd}
+#mp .sn text{font-weight:500;font-size:14px;fill:#a9cbc8;text-anchor:middle;stroke-width:3px}
+#mp .sn{opacity:0;transition:opacity .4s;pointer-events:none}#mp.pick .sn{opacity:1}
+</style>
+<section class="s dk rc" data-title="Project reach" data-notes="Tap a station in the list or on the map. Up and down arrow keys also move between stations. Use Show all to zoom back out.">
+  <div class="g">
+    <div class="l">
+      <h2 class="h">Project reach</h2>
+      <p class="lead">Five stations, 1,080 personnel. Select a station to see it on the map.</p>
+      <div class="stn" id="stn"></div>
+      <div class="tot"><span>Total: 1,080 personnel</span><button type="button" id="all">Show all</button></div>
+      <div class="prj"><div><b>+30%</b><span>Physical wellbeing. Projected improvement from early detection and intervention.</span></div><div><b>+50%</b><span>Quality of life. Projected, through comprehensive healthcare support.</span></div></div>
+    </div>
+    <svg id="mp" viewBox="0 0 810 720" role="group" aria-label="Map of India with the five Project Suraksha stations"><g id="mg"></g><g class="sn" id="sn"></g><g id="pins"></g></svg>
+  </div>
+</section>
+
+<style>
+.sc{display:grid;grid-template-columns:600px 1fr;gap:44px;flex:1;margin-top:24px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cg button{border:1px solid var(--line);background:#fff;border-radius:8px;text-align:left;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.cg button:hover{border-color:var(--red)}
+.cg b{font-size:38px;line-height:1;letter-spacing:-.03em;color:var(--red)}.cg span{font-size:17px;font-weight:600;line-height:1.2}
+.cg button.on{background:var(--forest);border-color:var(--forest);color:#fff}.cg button.on b{color:var(--teal)}
+.cd{background:var(--soft);border-radius:10px;padding:28px 30px}
+.cd h3{font-size:30px;letter-spacing:-.025em;line-height:1.15}.cd ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cd .why{margin-top:14px;background:#fff;border-left:3px solid var(--red);border-radius:6px;padding:12px 16px;font-size:16.5px;line-height:1.45}.cd .why b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.cd li{background:#fff;border-radius:6px;padding:7px 12px;font-size:15.5px;font-weight:500}
+</style>
+<section class="s" data-title="Comprehensive Bio-AI health screening" data-notes="Tap a category to list its parameters. Everything comes from a single blood collection.">
+  <h2 class="h">Comprehensive Bio-AI health screening</h2>
+  <p class="lead">One blood collection per soldier: 79 clinical parameters across 9 categories. Tap a category to see its markers and why each one matters for the forces.</p>
+  <div class="sc"><div class="cg" id="cg"></div><div class="cd" id="cd" aria-live="polite"></div></div>
+</section>
+
+<style>
+.ad{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;margin-top:26px;align-items:start}
+.ad>div{border:1px solid #2d605d;border-radius:12px;padding:24px}
+.ad h3{font-size:24px;letter-spacing:-.02em}.ad .c{font-size:14px;color:var(--teal);font-weight:600;margin-top:2px}
+.ad dl{margin:4px 0 0}.ad dt{font-weight:700;font-size:17px;margin-top:16px}
+.ad dd{margin:4px 0 0;font-size:15.5px;color:#cfe0de;line-height:1.45}
+@media(max-width:760px){.ad{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s dk" data-title="Advanced markers (optional)" data-notes="Optional upgrade for high intensity units. Same blood collection, seven more markers for stress, recovery and hidden inflammation.">
+  <h2 class="h">Advanced markers for high intensity units</h2>
+  <p class="lead" style="max-width:80ch">Optional. Seven more markers from the same blood collection. Intense training, night operations and irregular sleep put personnel at risk of overtraining and burnout; these flag it before performance drops or injuries happen.</p>
+  <div class="ad">
+    <div><h3>Hormonal health</h3><p class="c">2 parameters</p><dl>
+      <dt>Total testosterone</dt><dd>Chronic stress and poor sleep suppress it, leading to slower recovery, muscle loss and weaker bones.</dd>
+      <dt>Cortisol</dt><dd>An objective measure of operational stress. Persistently high levels point to burnout, poor sleep, low immunity and higher BP and diabetes risk.</dd></dl></div>
+    <div><h3>Sleep and recovery</h3><p class="c">2 parameters</p><dl>
+      <dt>Zinc</dt><dd>Supports immunity and wound healing, both critical for personnel who are frequently injured or deployed in the field.</dd>
+      <dt>Magnesium</dt><dd>Linked to sleep quality, cramps and heart rhythm. Especially relevant for rotating shifts and night operations.</dd></dl></div>
+    <div><h3>Inflammation</h3><p class="c">3 parameters</p><dl>
+      <dt>hs-CRP and ESR</dt><dd>Detect hidden inflammation from overtraining, joint or tissue strain, and early heart risk in personnel who appear fit.</dd>
+      <dt>Homocysteine</dt><dd>An independent heart and stroke risk factor missed by cholesterol tests, often driven by low B12 or folate, common in vegetarian diets.</dd></dl></div>
+  </div>
+</section>
+
+<style>
+.fo{display:grid;grid-template-columns:500px 1fr;gap:56px;flex:1;margin-top:22px}
+.fo img{width:500px;height:366px;object-fit:cover;border-radius:10px}
+.fb{display:grid;gap:15px;margin-top:14px}
+.fb div{display:grid;grid-template-columns:250px 1fr 52px;gap:14px;align-items:center;font-size:17px}
+.fb i{height:24px;background:#0f4643;border-radius:3px}.fb i u{display:block;height:100%;background:var(--teal);border-radius:3px}
+.fb div:nth-child(-n+2) u{background:var(--red)}.fb b{font-size:19px;text-align:right;font-variant-numeric:tabular-nums}.fb small{color:var(--mut);font-size:14px}
+</style>
+<section class="s dk" data-title="Case study 1: Force One" data-notes="754 personnel assessed. The headline finding is the imbalance between nutrition intake and workout regimes.">
+  <h2 class="h">Proven at scale: Force One</h2>
+  <p class="lead" style="max-width:88ch">Comprehensive health check-ups and Bio-AI assessments for 754 personnel, evaluating the parameters that impact daily duty performance and long-term wellbeing.</p>
+  <div class="fo">
+    <div><img src="img/force.jpg" alt="Bio-AI health camps for police personnel and community groups">
+      <p class="sm" style="margin-top:14px;font-size:15px">Bio-AI health camps have since expanded to Jharkhand, extending advanced healthcare screening to police officials and low-income community groups.</p></div>
+    <div><p class="sub">Key health abnormalities found</p><div class="fb" id="fb"></div>
+      <p style="font-size:19px;margin-top:24px;border-top:2px solid var(--red);padding-top:16px">The camp identified a significant imbalance between nutrition intake and workout regimes.</p></div>
+  </div>
+</section>
+
+<style>
+.de{display:grid;grid-template-columns:1fr 500px;gap:50px;flex:1;margin-top:22px}
+.db{display:grid;gap:7px;margin-top:12px}
+.db button{border:0;background:none;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;text-align:left;font-size:16px;padding:4px 8px;margin-left:-8px;border-radius:6px;min-height:38px}
+.db button:hover{background:var(--soft)}.db button.on{background:var(--soft);font-weight:700}
+.bar{display:flex;height:22px;gap:2px}.bar i{height:100%}.bar i:first-child{border-radius:3px 0 0 3px}.bar i:last-child{border-radius:0 3px 3px 0}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.k4 span{font-size:14px;color:var(--mut);display:flex;gap:7px;align-items:center}.k4 span::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.k4 b{font-size:25px;letter-spacing:-.02em;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px;height:230px}
+.n3{display:grid;grid-template-columns:130px 1fr 130px;gap:24px;line-height:1.3;margin-top:16px}.n3 b{display:block;font-size:36px;line-height:1.05;letter-spacing:-.03em;color:var(--red)}.n3 span{font-size:14px;color:var(--mut)}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-top:16px}.tabs button{border:0;background:none;font-weight:600;font-size:16px;padding:9px 14px 9px 0;margin-right:10px;margin-bottom:-2px;border-bottom:3px solid transparent;min-height:44px;color:var(--mut)}.tabs button.on{border-color:var(--red);color:var(--ink)}
+.tb{font-size:17px;line-height:1.45;padding-top:12px;min-height:100px}
+</style>
+<section class="s" data-title="Case study 2: Delhi Army camp" data-notes="Tap any condition to read the exact split. 75.9% carried elevated or high metabolic risk.">
+  <h2 class="h">Delhi Army Bio-AI preventive health camp</h2>
+  <p class="lead" style="max-width:96ch">75 Army personnel screened for early metabolic and cardiovascular risk through biomarker testing combined with lifestyle analysis.</p>
+  <div class="de">
+    <div><p class="sub">Healthy vs at risk, by condition</p><div class="db" id="db"></div><div class="k4" id="k4" aria-live="polite"></div></div>
+    <div><div class="two"><img class="cut" src="img/delhi1.jpg" alt="Screening consultation at the Delhi Army camp"><img class="cut" src="img/delhi2.jpg" alt="Clinician with an officer at the Delhi Army camp" style="object-position:50% 62%"></div>
+      <div class="n3"><div><b>75</b><span>personnel screened</span></div><div><b>75.9%</b><span>elevated or high metabolic risk</span></div><div><b>100%</b><span>assessments completed</span></div></div>
+      <div class="tabs" id="dt"></div><div class="tb" id="dtb" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<style>
+.fz{display:grid;grid-template-columns:420px 1fr;gap:54px;flex:1;margin-top:22px}
+.fz .ph{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:478px}
+.f5{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.f5 b{display:block;font-size:50px;letter-spacing:-.035em;line-height:1.05;color:var(--red)}.f5 span{font-size:16px;color:var(--mut);display:block;line-height:1.35}
+.bmi{display:flex;height:46px;gap:2px;margin-top:10px}.bmi i{font-style:normal;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:16px;white-space:nowrap}
+</style>
+<section class="s" data-title="Case study 3: Firozpur Army camp" data-notes="Firozpur shows why lifestyle data matters alongside blood work. Active personnel, but short on sleep.">
+  <h2 class="h">Firozpur Army camp: from insights to action</h2>
+  <p class="lead" style="max-width:100ch">Beyond laboratory investigations, personnel completed a lifestyle assessment covering sleep, activity, tobacco use, nutrition and body composition.</p>
+  <div class="fz">
+    <div class="ph"><img class="cut" src="img/firoz2.jpg" alt="Bio-AI preventive camp at Firozpur"><img class="cut" src="img/firoz1.jpg" alt="Blood collection at the Firozpur Army camp" style="object-position:50% 62%"></div>
+    <div style="display:flex;flex-direction:column">
+      <div class="f5"><div><b>70.3%</b><span>30+ minutes of daily activity</span></div><div><b>77.8%</b><span>sleep less than 7 to 9 hours</span></div><div><b>68.3%</b><span>abnormal lipid profiles, the no. 1 concern</span></div></div>
+      <div style="margin-top:22px"><p class="sub">Body composition, ages 21 to 52</p><div class="bmi"><i style="width:46%;background:var(--forest);color:#fff">Normal 46%</i><i style="width:52%;background:var(--amber)">Overweight 52%</i><i style="width:2%;background:var(--red);padding:0"></i></div><p class="sm" style="margin-top:6px;text-align:right">Obese 2%</p></div>
+      <div class="tabs" id="ft" style="margin-top:4px"></div><div class="tb" id="ftb" aria-live="polite" style="font-size:18px"></div>
+      <p class="sm" style="margin-top:auto;font-size:15px">18.5% are current tobacco users. The very high dyslipidemia category alone is 30% of the cohort.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ty{padding:0}
+.ty .ph{position:absolute;right:0;top:0;width:570px;height:100%;object-fit:cover;object-position:50% 70%;clip-path:polygon(120px 0,100% 0,100% 100%,0 100%)}
+.ty .in{position:relative;width:700px;height:100%;padding:56px 0 48px 60px;display:flex;flex-direction:column}
+.ty h2{font-size:88px;letter-spacing:-.045em;line-height:1;margin-top:44px}
+.ct{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:30px;margin-top:auto}
+.ct span{display:block;font-size:15px;color:var(--teal)}.ct a{color:#fff;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap}.ct a:hover{text-decoration:underline}
+</style>
+<section class="s dk ty" data-title="Thank you" data-notes="Close, and agree the next conversation.">
+  <img class="ph" src="img/delhi2.jpg" alt="Clinician with an officer at the Delhi Army camp">
+  <div class="in"><div class="plate"><div class="pair"><img src="img/c-army.png" alt="Indian Army"><i></i><img src="img/ss-red.png" alt="Supershyft"></div></div>
+    <h2>Thank you</h2><p class="lead" style="font-size:22px;line-height:1.4;max-width:24em;margin-top:20px;padding-right:20px;color:#dbe8e7">Looking forward to supporting the health of those who serve our nation, through Project Suraksha's Bio-AI wellness program.</p>
+    <div class="ct"><div><span>Website</span><a href="https://www.supershyft.com">www.supershyft.com</a></div><div><span>Email</span><a href="mailto:support@supershyft.com">support@supershyft.com</a></div><div><span>Phone</span><a href="tel:+918209512559">+91 82095 12559</a></div></div></div>
+</section>
+</div></div>
+
+<footer><button class="ib" id="pv" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="ctr"></div><button class="ib" id="nx" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></footer>
+<style>
+#notes{position:fixed;left:0;right:0;bottom:50px;z-index:19;background:#fff;border-top:3px solid var(--red);padding:16px 28px;display:none;justify-content:space-between;gap:24px;box-shadow:0 -10px 30px rgba(6,53,51,.18)}
+#notes.on{display:flex}#notes p{font-size:17px;max-width:80ch}
+#grid{position:fixed;inset:0;z-index:30;background:rgba(4,38,36,.7);display:none;place-items:center;padding:20px}#grid.on{display:grid}
+#grid>div{background:#fff;border-radius:12px;padding:24px;width:min(780px,100%);max-height:90vh;overflow:auto}
+#grid h2{font-size:22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:6px}
+#gl button{border:0;background:var(--soft);border-radius:6px;text-align:left;padding:11px 14px;min-height:46px;font-weight:500}#gl button.on{background:var(--red);color:#fff}#gl b{display:inline-block;width:28px}
+/* phones: one vertical page */
+@media (max-width:760px){
+ body{overflow:auto}html,body{height:auto}
+ header{height:64px;padding:0 14px}header .pair{gap:14px}header .pair img{height:42px}header .t,#bp,#bf{display:none}#bg{margin-left:auto}
+ footer,#notes{display:none!important}
+ #vp{position:static;margin-top:64px;overflow:visible}#stage{position:static;width:auto;height:auto;transform:none!important}
+ .s{position:relative;inset:auto;opacity:1;visibility:visible;padding:40px 18px;scroll-margin-top:64px}
+ .h,.th .h,.rc .h,.cmp .h{font-size:34px!important}.lead{font-size:17px}
+ .th,.hc,.pd,.cmp,.so,.rc .g,.sc,.fo,.de,.fz,.cm{grid-template-columns:minmax(0,1fr);gap:26px}
+ .cv,.ty{padding:0}.cv .ph,.ty .ph{position:static;width:100%;height:260px;clip-path:none}
+ .cv .in,.ty .in{width:auto;padding:28px 18px 36px}.cv h1,.ty h2{font-size:54px;margin-top:28px}.cv .p{font-size:19px;padding:0}
+ .plate{padding:12px 20px}.plate .pair{gap:22px}.plate .pair img{height:74px}.plate .pair i{height:50px}
+ .nums{gap:22px;margin-top:30px}.nums b{font-size:32px}.nums span{font-size:14px}
+ .th>img{height:300px}.tc{grid-template-columns:minmax(0,1fr);margin-top:26px}.tc>div,.tc>div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .rk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rk button{padding:10px 12px;font-size:15px}
+ .pd img{width:100%}.st5{grid-template-columns:minmax(0,1fr);margin-top:22px}.st5::before{display:none}.st5 button{min-height:48px;display:flex;gap:12px;align-items:center;padding:4px 0}.st5 i{margin:0;flex:none}.pdd{min-height:150px}
+ .cmp table{font-size:15px}.cmp th,.cmp td{padding:12px 8px}.cmp thead th{font-size:15px}.ok,.no{font-size:14px;gap:5px}
+ .phn{width:262px;margin:0 auto}.seg{width:262px;margin:10px auto 0}.sd{margin-bottom:24px}
+ .rc{padding:0}.rc .l{padding:40px 18px 10px}.prj{margin-top:18px;padding:0}#mp{height:auto;aspect-ratio:810/720;order:-1}
+ #mp text{font-size:27px;stroke-width:7px}#mp text.q{font-size:22px}#mp .pin.cur text.n{font-size:36px}#mp .pin.cur text.q{font-size:27px}#mp .sn text{font-size:22px}
+ #mp text.q{transform:translateY(9px)}
+ .cg button{min-height:96px;padding:10px}.cg b{font-size:28px}.cg span{font-size:14px}.cd{padding:20px}
+ .fo img{width:100%;height:auto}.fb div{grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px}.fb i{grid-row:2;grid-column:1/-1;height:14px}
+ .db button{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:15px}.k4{grid-template-columns:1fr 1fr}.two{height:170px}.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.n3 b{font-size:28px}
+ .fz .ph{height:420px}.f5{gap:12px}.f5 b{font-size:30px}.f5 span{font-size:14px}.bmi i{padding:0 8px;font-size:13px}
+ .lg{gap:10px}.lg div{flex:0 0 calc(50% - 5px);height:92px}.lg img{width:calc(var(--w)*.82)}
+ .es,.es tbody{display:block}.es thead{display:none}.es tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.es td{border:0;padding:2px 0}.es td:nth-child(2)::after{content:" people"}.es td:nth-child(3){display:none}.es td:nth-child(4){text-align:left}.gt{flex-direction:column}.gt b{font-size:40px}
+ .ct{grid-template-columns:1fr;gap:14px;margin-top:30px}
+}
+</style>
+<style>
+:root{--forest:#212529;--deep:#f5f5f7;--mid:#e8e8ec;--red:#CC203B;--grad:linear-gradient(135deg,#CC203B 0%,#FA3A58 100%);--teal:#33D8D1;--ink:#212529;--mut:#6b7075;--line:#e8e8ec;--soft:#f5f5f7}
+body,button,#mp text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{color:var(--ink)}
+header,footer{border-color:var(--line)}
+#vp,#vp.dk{background:#fff}
+.s,.s.dk{background:#fff radial-gradient(#e6e6eb 1px,transparent 1.5px) 0 0/26px 26px;color:var(--ink);--mut:#6b7075;--line:#e8e8ec}
+.h{font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.h::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--grad);margin-top:14px}
+.h .r,.cv h1 .r{color:var(--red)}
+.lead{color:var(--mut)}
+.ib{border-radius:12px}
+#nx{background:var(--grad);border-radius:999px}#nx:hover{background:var(--red)}
+.btn{background:var(--grad);border-radius:999px}
+.cut{border-radius:18px}
+.plate{border:1px solid var(--line);box-shadow:0 10px 30px rgba(33,37,41,.08);border-radius:18px}
+.cv h1,.ty h2{color:var(--ink)}
+.cv .p{color:var(--mut)}
+.nums b{color:var(--ink)}.nums span{color:var(--red);font-weight:600}
+.ty .lead{color:var(--mut)!important}
+.ct span{color:var(--red);font-weight:600}.ct a{color:var(--ink)}
+.wd{background:var(--ink);border-radius:20px}.wd li{border-color:rgba(255,255,255,.12)}.wd li span{color:#b9bcc0}
+.hb .tr{background:#ececf0;border-radius:999px}.hb .tr i{border-radius:999px;background:#9a9ea3}.hb .r:first-child .tr i,.hb .r:nth-child(2) .tr i{background:var(--grad)}
+.rk button{border-color:var(--line);background:#fff;border-radius:14px}
+.rk button:hover{border-color:var(--red)}
+.rk button.on{background:var(--grad);color:#fff;border-color:transparent}
+.rd p{color:var(--mut)}
+.cmp .us{background:var(--grad);border-color:transparent}
+.sl button{border-radius:12px}
+.sl button:hover{background:var(--soft)}
+.sl button.on,.seg button.on,.cg button.on,.stn button.on{background:var(--grad);color:#fff;border-color:transparent}
+.seg button{border-radius:999px}
+.phn{border-color:#111;border-radius:32px;box-shadow:0 22px 44px rgba(33,37,41,.18)}
+.cg button{border-radius:14px}.cg button.on b{color:#fff}
+.cd{border-radius:18px}
+.ft li,.cd li{border-radius:999px}
+.stn{border-top-color:var(--line)}.stn button{border-bottom-color:var(--line);border-radius:12px}
+.stn button:hover{background:var(--soft)}.stn button.on em{color:#fff}.stn button.on .d{color:#ffe3e8}
+.rc .tot button{border-color:var(--line);border-radius:999px}.rc .tot button:hover{border-color:var(--red)}
+.prj b{color:var(--red)}
+#mp{background:#f5f5f7}
+#mp .st{fill:#e3e3e9;stroke:#fff}
+#mp .st.hs{fill:#d2d2d9}#mp.pick .st.hs{fill:#dadae0}#mp .st.hs:hover{fill:#c4c4cc}
+#mp .st.cur,#mp.pick .st.cur{fill:#c8c8d0}
+#mp .rg{fill:#FA3A58;stroke:#fff}#mp.pick .rg{fill:#f2a7b3}
+#mp .rg.cur,#mp.pick .rg.cur{fill:#CC203B;stroke:#fff}
+#mp .pin .o{stroke:#CC203B}#mp .pin .c{fill:#CC203B;stroke:#fff}
+#mp text{fill:#212529;stroke:#fff}#mp .pin.cur text.q{fill:#CC203B}
+#mp .sn text{fill:#9a9ea3;stroke:#f5f5f7}
+.fb i{background:#ececf0;border-radius:999px}.fb i u{background:#9a9ea3;border-radius:999px}
+.lg div{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(33,37,41,.05)}
+.p4 span{color:var(--mut)}
+.rp>div{border-color:var(--line);background:#fff;border-radius:18px}
+.rp p{color:var(--mut)}.rp li{background:var(--soft);border-radius:999px}
+.rp>div+div{background:var(--grad);color:#fff;border-color:transparent}
+.rp>div+div p{color:#ffe3e8}.rp>div+div li{background:rgba(255,255,255,.2);color:#fff}
+.ad>div{border-color:var(--line);background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(33,37,41,.05)}
+.ad .c{color:var(--red)}.ad dd{color:var(--mut)}
+.pc>div{border-radius:18px}.pc>div:last-child{background:var(--grad)}.pc>div:last-child i{color:#fff}
+.pr,.tc,.ab3{border-color:var(--ink)}
+#dots{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:21;display:grid;gap:9px}
+#dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#d6d6dc;transition:transform .2s,background .2s}
+#dots button:hover{background:#9a9ea3}
+#dots button.on{background:var(--red);transform:scale(1.35);box-shadow:0 0 0 4px rgba(204,32,59,.15)}
+@media(max-width:760px){#dots{display:none}}
+footer{display:none!important}
+header #bg{display:none!important}
+.s .h+.lead,.h+.lead{margin-top:10px}
+.hc,.pd,.so,.sc,.fo,.de,.fz,.ba,.bn,.ad,.lp,.lg,.ab3,.tc{margin-top:44px}
+.ap .lead,.ab .lead+.lead{margin-top:12px}
+.cv h1,.ty h2{margin-top:56px}
+.nums,.ct{margin-top:auto;padding-top:40px}
+@media(max-width:760px){.s{padding-top:64px;padding-bottom:64px}.cv .in,.ty .in{padding-top:40px;padding-bottom:56px}.hc,.pd,.so,.sc,.fo,.de,.fz,.ba,.bn,.ad,.lp,.lg{margin-top:32px}}#dots{display:none!important}
+#vp{bottom:0}#notes{bottom:0}
+.fo{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.fx{animation:fadeup .6s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#rk button,#sl button,#cg button,#apt button,#hrt button{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+.phs img,.phn img{background:#111}.scr,.scr img{background:#fff}
+@media(min-width:761px){
+#vp{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#vp:focus{outline:none}
+#vp::-webkit-scrollbar{display:none}
+#stage{position:relative;display:flex;flex-direction:column;width:1280px;height:auto;zoom:var(--z,1);margin-left:var(--ml,0);transform:none!important}
+.s{position:relative;inset:auto;flex:none;height:820px;opacity:1;visibility:visible;margin:0}
+.s:not(.cv):not(.ty):not(.rc){padding-top:84px;padding-bottom:72px}
+.cv .in,.ty .in{padding-top:90px;padding-bottom:72px}
+.rc .l{padding-top:84px;padding-bottom:60px}
+}
+</style>
+<div id="dots" aria-label="Slides"></div>
+<div id="notes"><div><p id="nt"></p></div></div>
+<div id="grid" role="dialog" aria-label="All slides"><div><h2>All slides<button class="ib" id="gx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2><div id="gl"></div></div></div>
+
+<script>
+const MAP={"w":887,"h":1000,"s":{"Mizoram":"M732.1 468.4l0.3 2.8 2.8 10.5 1.1 1.9-1.7 0.9 1.3 5.9-0.5 4 2.3 2 1.9 4.3 2.1 13.8 0.7 6.4-0.2 3.6 2.8-0.9 0.4-3.6 4.7 2.9 2.4 1.4 1.9-1.1 1.5-4.9 3.4 0.7 1.1-3.1-0.3-4.8-1.7-1.6 0.4-3.6-1.6-4.1 0.1-2.5 1.5-4.6-0.7-2.6 2.3-1.7 3.1 1.7 1.6-2.3 1.2-4.7-1.1-3.6 1.4-1.9-0.4-3.6 1.1-1 0.1-4.1-1-9-4.4-3.1-1.3-0.9-7-2.2 1.4-4-0.4-5.9-3.4 0.7-2.9-1-1.2-3-2.2 5.2-2 0.7-0.3 2.5-1.9 0.3-0.6 2.3-2.9 0.9-0.4-3.3-3.9 0.2 1.1 2-0.5 4.5 0.3 4.5-2 3.2z","Tamil Nadu":"M252 850.4l-1.2 2.1-4.4 2.3 6.9 4.2 2.6 1-0.8 2.7-2.4 2.1 5.7 0.2 2.3-1.4-0.3 2.2 1.7 2.7-2.9 4.4 5.3 2 2.4 2.7-2.2 5.8-0.7 5.3 0.6 2.5 1.7 2.5 0.3 0.1 0 0.1 2.5 1 2.1-1.3 1.2-1.7 2.7-1.3 3.3 3.9-0.6 3.4-0.2 2.8-1.5 4.7 1 2.4-2.4 5.6 3.1 1.2 1.5-0.9 2.5 2.4-1.9 3.3-1.7 3.7-0.4 4.4-2 2.5-1.7 1.8 1.4 2.6 1.9 1.4-1.8 3.3-0.9 0.9 3.1 4.9-0.2 2.3-5 6.5 4.1 3.3 6.4 2.7 3.4 0.6 1-2 6.2-0.7 1.5-2.7 3.9-2.5 2.5-1.4 2.7-3.7-0.2-5.4 1.7-2.2-1-1.7 0.3-2.3 1.8-2.8 4.7-3.7 1.2-0.7 4.6-0.4 9-3.8 3.3-0.5 3.3 0.4 3.4-0.6 3 1 1-1.9-5.4 0.7-2.8-0.3-2.4-1.9-2.6-3.4 0.9-3.8 1.6-2.9 4.1-4.9 0.1-0.1 0-0.8 0.1-0.1 3.8-5.1-0.7-2.7 1.2-2.8 3.7-2.7 2.5 0 9.1 1.4 2.7-0.3 0.4-2.4-0.8-14.4-0.8-1.5-3-1.5 0.8-2.1 3.1 0.3 0.2-5.8-1.3-7.6-1.4-3.1-0.2-3 1.1-5.1 0.3-1.4 0-0.3-3.7-1.1 3-2.5 1.7 0.1 0.5-1.6 0-1.3 0.8-0.4 3.7-5.8 4-4.9 0.8-3.6 2.8-7.8-0.2-2.4 1.5-8.7 1.3-4.2-0.5-5.2-1.8-3.8-1.6 2.4-4 0-1.4-1.5-2.7 5.4-4.1 1.4-0.5 2.4-2.8 0.5-0.6-2.2-4.4 0.6 0-1.9-4 0.1 1 4.6-4.7 1.9-1.7-1 0.2 1.6-2.1 2.6-5.2-2-3.1-0.3-4.2 1.3-3.9 1.9-0.6 4.5-0.3 1.9-5.5 4.9-3.3-1.2-2.1-2.9-3.1-0.8-2.3-2.1-2.3 0.5-1.6-1.7-1.8 0.6-1.1 0.2-1.1 3.5-1.6 2.5-4.2 0.1-0.5 4.7 1.5 0.8-0.7 3.7-1.9 2.4-2.4 1.5 1.1 1.4 3.1-0.3 4.1 1.6 0.9 1.3-2 2.4-1 2.5-5.5 0.3-2 5.4-4.1-1.2-5.5 1-3-1.2-3.1 0.6-2.3 4.2 0.4 1.9-2.7-0.6-6-0.2-1.5-2.5z","Madhya Pradesh":"M183.2 526.5l4 0.5 4.7-3.1 0.6 2.2 2.1 1.7-0.6 6 2.4 2 5.8 1.6 2.7-0.7 5.7 2.3 1.7 3.3 3.2 1.7 5.1 1 6.8-0.3 11.5 0.7 3.3-0.1 1.9 3.7 0.3 5.8 6.6 0 2.8-2.3 0.4-1.4 4 0.3 1.2-3.2-1.2-1.6 4.8-4.3 0-3.1 2.3-1.8 1.4 0.6 2.9-3.1 0.3 0.5 0.4-0.3 0.5-0.4 0.7-0.5 4.5 0.8 2.1-2.3 6.1-0.4 1.9 2.2 1 5.8-3.7-0.9 1 5.8 2.2-0.7 7.3-0.4 2.5 0.8 4.4-1.2 4.5-2.5 1.4-1.8 3.6-1.2 2.3 0.6 0.5 2.5 2.3-1.1 2.2 1.3 9.6-0.4 0.5-2.9 1.8-0.9 3.1 0.4 4.4-1.4 0.3-2.2 4.8 1.4 3.2 0 0.4 2.5 0.8 1.8 6.2-2 5.4 2.6 4.4-1 1.7-1.9 4.4-0.2 3.3 3.1 1.4 2.6 3.2 1.5 2.9 2.4 1.1-0.3 2.4-4.7-0.7-6 1.3-3.3 1.8 0 0.9-2.3-0.4-2 2.2-7 2.9 1.7 1.3-6 2.3-1.5-0.3-4.8 2.5-1.7 1.7 0.9 2.4-2.1 4.4 1.2 4.4-1.6 0.9-2.5 2.4-1.8 0.1-0.2 1.9-3-0.6-3.5 2.6-0.5 2.8-3.1-0.3-3.1 5.5-0.9 2.3-6.8-2.9-2.8-3.6-0.5-2.1-3.9-2.9 0.6-1.9-1.1-4.4 1.2 0.1-5 2.4-1.9-2.5-3.8-0.3-1.6 2-1.2 1.7 2.7 2.6 1 3.4-2.1 2.6 0.4 2.2 1.5 3.9-1.3 1.6 1.1 7.1 1.2 4.1-1.8 1.8-2.5 3.7-1.5-4.6-5.4 2.5-1.4 0.7-6.7-1.7-0.3 1-3.9 1.6-2.6-0.8-2.2-1.9 0.2-1.2-2-4.4 0.7-3.2 0.8 0 1.9-3.7-0.4-2.4-6.2-3.7-0.8-4.6-0.9-1.5-4.8-3-0.5-3.8-1.9-1.3-3.3-2.6-0.9-1.2 1.3-3.3 0.6-3.4-1.2-0.5 3.7-3.1 4.8-1.2 0.3-2.6-1.7-2.7-0.5-2.6 1.3-0.9-3.5 1.5-1.1-1.1-4-3.6 2.3-0.3 1.7-3.7-0.8-2.8 1.6-0.7 2.2-2.3-3.1-1.8 1.9-2.3-0.4 0.8-1.1 1.8-2.2 2.4-1.7-0.8-2.2-2.8-1.5 0.1-3.4-2.9-0.3-3.5 1.5-2.2 0.3-5.4 5-0.4 3.1-2.8-1.3-2.3 0.6-3.1-1.7-2.4 3.1-2.6-0.9-0.4-2.1 1.3-2.8-2.4-2.6-2.3 0.2-0.5 1.7 0.4 1.1 0.5 1.9 0.3 0.2 0.7 1-2.4 1.1-3.5 0.2-2-3.7-4.1 0.5-1.5 1.6-0.3-1 2.8-5.3-2.5-1.3 1.9-3.5-1.7-0.8-4.7 1.9 1.3 3.5-3.5-1-4.4 3.5 1.4 2.2 2.4 4.7-0.2 3.7 1.4 2.1 2.8 1.2 0.3 5.1-0.9 3.5 4-1.4 2.1 3.1-1.2 2.9 2.2 0.6 0.1 0.8-0.5 2.3-5 5.6-3.1-1.6-3.6-4.2-2.6-1.2-3.3 4.2-1.9-2.1 1.2-1.6-3.1-2.5 0.3-7-2.6-5.9-0.6-1.1 5.3-4.6-0.3-1.9 0.1-0.5 1-0.5 2.2-0.7-1.6-2.8-1.5-4.1-0.1-2.9 0-0.6 0.5-0.6 1.2 0.3 0.7-1.1 0-1.8 1-1.5 6.2 0.5 1.9-1.5 2.8-0.5-1.4-3.4 3.7-6.4 1.6-1.3 0.3-2.6 1.9-1.8-0.6-3.9 4.4-4.8-0.1-3.3-4.4-4.7 0.6-3.1-4.1-0.9-2.8-2.5-7.1 0.2-4.6-1.7-1.1-1.8-4.1 1.3-3.4 1.2-0.7 4-2.6-0.6-3 1.2-2.5 3.7-2.3 0.4-6.3 4.2-3 0.3-1.9 1.3-3.1 3.3-4.7 1.8-3.6 2.8-2.9 1.3-1.5 2-2 3-2.2 1.4-2.2-0.3-3 2.3-1.2 5.7 0.4 4.8 2.4 3.9 2.3 2 2.7 0.9 2.9-0.4 2.7 1.6 4.2-1.7 4.2 0.6 0.3-2 2.5-1.7 1.6 0.6 1.3 6.3-0.5 3.5-2.5 1.2-1.3-1.1-2.9 0.1-2.6 1.9-2.6-0.7-3.8 1.1-0.5 2.7 2.7 3.1-4.4 2.1 1.6 2 2.7-0.5 2.7 1.7 1 5-2.7 3.2-3.6-2.9-1.3 0.5 0.8 3.2-0.4 2.6 1 2.8 1.8 2-1.2 2.8-2.4 0.4-3.9-2.5-0.9-2.6-2.3 2-2 0.2-5.5-1.4-3.3 1.2-2.9 0.5 0.3 3.6-2.6 0.7-3.1 5.5-4.4 1-3.2 3.9-3.2-1.6-0.6-2-3.1-1.9 1.9-3.5 5.4 1.9 4.1-3-2.6-2.8 1.9-3.5-2.6-5 1.8-1.8 3.4 0.3 0.6-3.3-2.9-4.1-1.2-3.1-5.4 2.6-1.7-0.7-2.9 0.7-8.2-2.2 4.7-6.8 0.4-2.2-4.9-0.6-2.3 2.3 0 3-2.3 1.1-2.4-0.4-1.7-2.5-2.3 1.1 1 3.3 3.6 1.2 0.4 2.3-3.1 2-2.6-3.4-0.9 2.5 0.4 2.5-2.7 3.4 3.5 0.4 1.2 1.5-2.2 2.8-0.8 3.2 3.4 0 1.2 1-0.8 1.3 2.9 4.5-2.2 5.4 1.1 3.5-0.5 3.3-2.3 3.8-2.2 0.3-6.2 4-1.2 3.3 6.2 3.3-6.9 4.4-3.7-0.9-2 1.7 2.2 5.4 2.1-0.4 0.1 3-1.8 2.7-0.7 3.2-3.6-0.3-3.4 4.1-2.8-1 1.9 4.2 2.9-0.7-0.8 4-3.6-1.2-0.6 1.9 2.2 2.8 0 3.7-0.8 2.6z","Maharashtra":"M182.3 727l0.2-2.1 2.6-1.9 0.9 1.1 3.2-0.6 1.2-4.3 2.4-4.3-2.8-1.2 3.3-2.2 0-3.2-3.2-0.3-1.8-2.1 0.5-4-0.5-3.2 6.9-2.5 0.8 2.5 1.8-0.9 2.1-4.1 4.6-1.8 2.1 0-0.5-2.9 5.6-2.8 2.9 3.5 2.5-0.7 0.4-2.9 1.9 0 3.7-1 2 0.6 4.1-0.3 0.2-4.3-1.4-1.8 0.9-3.2-1.5-1-1-2.4 1.8-3 5.5 3.3 2.4-0.9 1.2 2.4 4.3-0.4 4.7-1 4.7 1.7-0.4-3.9-1.2-1 0-4 2.9-1.5 1.9-0.5 1-3.2 4 1.3 0.9 1.2 0.9-3.2 2.3-1.3-1.5-2.4 1.1 0.8 4.3-1.3-0.4-3 1.4-0.9-1-2.5 1-2.2 3.4 1.1 5.5-6.9 0.6-1.6 1.6-0.7 2.9 1.6-0.2 2.9 1.7 1.3 2.6-1-0.7-2.6 1.8-2.3 0.3-3.3 4.4-0.2-0.3-3.5 1.7-0.5 1.6-3.9 3.3-1.2-3.2-2.1-1.4-5.3 1.9-3.3 0.1-4 2.5-1.3 2.9 2.4 4.1 1 0.5-2.5 0.5-3.6 3-1.7-0.1-4-0.9-2.7 2-0.7 0.7-2.1-1.8-4.2 2.3 1 1.5 2.1 4.3-0.2 8.1 1.9 0.6 2.3 2.9 1.1-0.5 3.3 4.7 0.6 2.9 2.4 1.9-4.3 3.4 0.5 3.2 2.4 8.3-3.5 1.9 1 1.7 2.2 2.5 1.3 1 2.3-1.6 7.6-2.1 1.9 2.5 2.1 0.6 5.4-1.4 1.3 3.2 1.7 3 2.9 4.8-1.3-0.1-1.4 2.3-2.6-2.4-3.1 1.8-4.1 0.1-2.3 1.9-1.3 2.6-4.9 2.9-1.9 1.1 2.8 4.2 0.7 3.1-2.4 1.2-5-5.4-3.1-1.3-2.8-3.3-1.7-0.5-2-2.3-0.2 1.8-3.7 0.5-5.1-1.3-1.4-2.2 0.3-1.1-3.5 7-2.8-1.1-2 0.8-6.2-2.9 0.2 1.8-3-0.6-4.8-0.4-3.6-2.5 0.2-0.7-5.4 0.7-2.6 4.5-1.6 1.4-3.4-1.1 0.3-2.9-2.4-3.2-1.5-1.4-2.6-3.3-3.1-4.4 0.2-1.7 1.9-4.4 1-5.4-2.6-6.2 2-0.8-1.8-0.4-2.5-3.2 0-4.8-1.4-0.3 2.2-4.4 1.4-3.1-0.4-1.8 0.9-0.5 2.9-9.6 0.4-2.2-1.3-2.3 1.1-0.5-2.5-2.3-0.6-3.6 1.2-1.4 1.8-4.5 2.5-4.4 1.2-2.5-0.8-7.3 0.4-2.2 0.7-1-5.8 3.7 0.9-1-5.8-1.9-2.2-6.1 0.4-2.1 2.3-4.5-0.8-0.7 0.5-0.5 0.4-0.4 0.3-0.3-0.5-2.9 3.1-1.4-0.6-2.3 1.8 0 3.1-4.8 4.3 1.2 1.6-1.2 3.2-4-0.3-0.4 1.4-2.8 2.3-6.6 0-0.3-5.8-1.9-3.7-3.3 0.1-11.5-0.7-6.8 0.3-5.1-1-3.2-1.7-1.7-3.3-5.7-2.3-2.7 0.7-5.8-1.6-2.4-2 0.6-6-2.1-1.7-0.6-2.2-4.7 3.1-4-0.5-6.3 2.5-3.7 1.1 0.2 2.6 1.7 1.5-2 2.2 0.7 4.1 4.4-0.1 5.5-1.5 3.4 0.2 1.4 2.1-3.4 1.1-5 0.5-2.6 1.7-0.5 3-3.6 1-0.3 3.1-4.5 0.7 2.1 2.5 2 1.5 0.2 0.7 1.3 0.3 1.2 2.2 1.6 2.9-0.8 3.8-1.3-0.2-1.1 3.5-2.8 1.8-2.7 0-1.2-2-4.3-3-2 3.1 2 1.3-0.1 2.8-2 3.5 0.4 5.9-3.6-0.2-1.5 2.8-1.1 0.1-2.3 1.1-5.2-1.4-0.1-2.5-2.7-0.6-3 3-2 1.9 0.7 3.3-2 1.1-0.3 3.1 1.9 6.1 0 3.4 2.4 7.6-0.4 1.2 0.1 4.4 1.6 2.5-1.2 4.6 1.1 1.3 1 2-0.4 3.3 2.3 5-1.1 2.5 0.6 3.4 3.5 2.9-1.9 0.6 0.1 3.8 2.2 4.5 4 12.7 0.2 6.2 1.8 2-0.6 1.8 2 4.7 0.2 4.1-0.6 2.9 1.3 2.7-0.4 2.4 1.4 3.6-0.2 2.7 0.7 5.2 1.3 2.9 3 10.5 2.4 0.9 2.9 5.7 5.7-0.8 2 0.3 1.6 4.1z","Chhattisgarh":"M402.9 658.9l0.1-2.4 2.5-2.6-0.1-2.4 1.3-3.2 0.2-2.8 3.9-3.3 2.7-0.3 0.7-2 4.2-4.9-0.3-2.8 5.8-2.5 2.1-1.6 0.5-3.7 2-0.4-1.1-6.5-1.3-2.5 0.8-7.3-1.9 0-0.8-2.8-2.2 0.3 1-3.9 0.1-5.2-2.4-0.3-0.5-1.8-3-1.4-0.7-1.7 0.9-3.1 0-0.1 2.1-1.6 2.2 1.7 1.5-0.3 3.5 2.4 2.6 0.4 2.3 4.3 3.1-2.3 2.5 1 1.9 3.3 3.1-1.8 0.7-5-9.7-2.2-0.4-2.9 1.1-1.8-0.7-4.4 1.2-3-3.2-4.1 1.3-2.3-0.7-2.2-0.4-5.6 3.6 1.6 0.9-2.6 2.2-1.3 2.3-4.6 0.1-2.1 9.9-0.7 3.3 2.1 3.5-0.9 2.4-7.7 0.1 0 0.1 0 3.5 1.1 0.2-2-1.9-3.1 1.5-3.9 3.1-0.8-0.8-1.7 4-4.2-1.6-4.5-0.1-2.5 2.7-5.2 5.4-2.9 1.8-1.7 4.5-0.9 1-3.2-1-1.8 0-1.5 2.2-2.2 2 0.1 2.7-1.8 1.6-2.6 0.9-2.6 2.3-2.5-0.7-1.7-6-0.1-3.4-4.4-0.8-1.8 1.1-5.3-3.4-1.7 1.5-3.9 0.1-4.4-2.4 2.2-4.9-1.3-2.1-7-4.1-1.4-1.6-3.8-2.6-3.4-3.1-0.6-3.7 6-3.5 1.5-4.4 0-4-2.9-3.7 1.5-1.8 2.5-4.1 1.8-7.1-1.2-1.6-1.1-3.9 1.3-2.2-1.5-2.6-0.4-3.4 2.1-2.6-1-1.7-2.7-2 1.2 0.3 1.6 2.5 3.8-2.4 1.9-0.1 5 4.4-1.2 1.9 1.1 2.9-0.6 2.1 3.9 3.6 0.5 2.9 2.8-2.3 6.8-5.5 0.9 0.3 3.1-2.8 3.1-2.6 0.5 0.6 3.5-1.9 3-0.1 0.2-2.4 1.8-0.9 2.5-4.4 1.6-4.4-1.2-2.4 2.1-1.7-0.9-2.5 1.7 0.3 4.8-2.3 1.5-1.3 6-2.9-1.7-2.2 7 0.4 2-0.9 2.3-1.8 0-1.3 3.3 0.7 6-2.4 4.7-1.4 3.4-4.5 1.6-0.7 2.6 0.7 5.4 2.5-0.2 0.4 3.6 0.6 4.8-1.8 3 2.9-0.2-0.8 6.2 1.1 2-7 2.8 1.1 3.5 2.2-0.3 1.3 1.4-0.5 5.1-1.8 3.7 2.3 0.2 0.5 2 3.3 1.7 1.3 2.8 5.4 3.1-1.2 5-3.1 2.4-4.2-0.7-1.1-2.8-2.9 1.9-2.6 4.9-1.9 1.3-0.1 2.3-1.8 4.1 2.4 3.1-2.3 2.6 0.1 1.4 2.9 3.5 2.5-0.7 5.5 3.5 2.2 2.6 1.2 4.1 0.3 4.4 2.9-1.1 0.3 2.1 3.5-0.9-0.3 3.8 1.5 8 2 0 2.5-2 3 1.5z","Gujarat":"M91.2 437.1l-3.8 2.6 0.4 5 3.2 0.3-1.6 2.6-2-0.3-3.4 2.4-2 2.4-4.2 0.1-2.9-1.1 0-5.6-14 4.2-2.6 4.1-8.9 0-4.1-4.1-3.1 0.9-5.5-0.5-3.6 1.5-3-1.2-2.8 1.6-1.7-2.6-3 2.1-2.5-1.9-0.3 10.8-12.6 0.2-3.9 2.9-1.1 5.9-2.2 0.6 1.2 2.5 5.2 0.8 0.4 2.7 2.8 0.3-0.5 2.2 4.5 2.1-0.6 2.5 3.2 3.7 15 9.6 8.7 2.1 7 0.5 3.7-1 4.7-2.3 4.7-0.8 2.6-4.8 4.4-4.8 3.5-0.1 2.4 1.3 6.4-0.4-0.9 2.3-3.9 2.9-1.9 3.2-1.4 2.9-1.5-2-3.3 4.5-2.2 1.6 0.1 1.9-3 3.5-4.5 0.4-3.4 2.5-3.3 1.5-4 1.5-2.4-0.2-1.5 1.4-4.7 0.8-4.8 3.1-0.5-4.3-4.8-3-2 4.2 0.9 2.5 7.5 9 4.1 3.9 1.3-1.7-0.7 1.9 10.2 9.6 8.3 10 3.3 3.6 4.5 3.9 6.3 4.7 11.5 5.1 2.9-1.7 2.4 0 1.5 0.3 4.7-2 3.5-1.7 3.5-0.7 2.2-2.4 5.1-1.7 4.4-2.7 8.8-3.8-0.2-3.4 3.9-5 2.2-5.5-3.4-4 1.4-2.4-1.2-2.2 1.3-3.4 2.8-5.9 1.2-4.4 2.5 1.9 1.6-2.1 4.4 1.4 8.7-0.5-2.4 2.5-3.5 1.4-3.1-1.5-2.5 1.2-1.7 7.7 3.4 4.4-2.4 2.5 4.7 2.8-2.6 2.1 2.9 1.8 0.8 1.6-1.3 0.4-1.1 3.9-1.8 0.8 1.3 3.5-0.6 3.6 4 1.2-0.9 0.4 4 9.6 1.5 5.6-0.5 3.7-1.8 3-1.5 1-1.1 3 1 3.6 3-3 2.7 0.6-0.9-2.8 3.3-1 3.8 1.2-1 2.9 2.4 2.5 1.1-0.1 1.5-2.8 3.6 0.2-0.4-5.9 2-3.5 0.1-2.8-2-1.3 2-3.1 4.3 3 1.2 2 2.7 0 2.8-1.8 1.1-3.5 1.3 0.2 0.8-3.8-1.6-2.9-1.2-2.2-1.3-0.3-0.2-0.7-2-1.5-2.1-2.5 4.5-0.7 0.3-3.1 3.6-1 0.5-3 2.6-1.7 5-0.5 3.4-1.1-1.4-2.1-3.4-0.2-5.5 1.5-4.4 0.1-0.7-4.1 2-2.2-1.7-1.5-0.2-2.6 3.7-1.1 6.3-2.5-1.5-2.2 0.8-2.6 0-3.7-2.2-2.8 0.6-1.9 3.6 1.2 0.8-4-2.9 0.7-1.9-4.2 2.8 1 3.4-4.1 3.6 0.3 0.7-3.2 1.8-2.7-0.1-3-2.1 0.4-2.2-5.4-2.1-4-3.7 0.3 0.4-3-4.8-2.4-0.7-1.4-2.1 1.5-1.8-3-2.2-0.9-3.9 0.2 0.8-5.7-2.5-1.1-1.5 1.5-1.5-3.2-3.2-3.6 0.3-2.9 1.2-0.6-0.4-3.9-2.6-0.4-2.3 1.7-0.9-2.5-2.6-1.5-1.8-2.4 2.5-5.3-2.2-1.4 0.3-3.3-2.6 0.6-1.3 3.9-2.5-0.1-0.7-0.3-1.1 0.3-2.7-0.1-1.3-3.2-0.1 0-3.6-0.9-0.8-0.9 0 0.5-0.5 0.1 0 0.1-0.4 1.3-0.4-0.1 0.2 1.4-2-2.2 0.2-1-0.8-0.2-0.3 0.2-1.5-1.6-0.4-1.6 0.2-0.5-0.4-0.2-1.5 0.1-0.4-0.2-0.4 0.3-0.3 0-0.6-0.4-1 0.5-0.9 0.1-0.1-0.1-0.4-0.6-0.2 0-1.7-1.5-0.1-0.6-0.8-0.2-1.9 0.6-0.1 0-2.2 0.7-0.2 0-1.2-0.3-0.3 0.2-2.2 0 0-0.1-0.6 0.3-1.2 0.3-0.7 0-1.6 0.7-1.4-1.2-0.1 0-0.8-0.1-0.2-0.2-0.7 0.2-0.3 0-0.3-0.2-1.6 0.2-3 1.7-0.6-0.1-0.3-1-1 0.4-0.8 1.1-3.1-1.2zM128.9 531.4l2.5-4.1-1.9-3.4-2.5 2.1 0.5 4.1z","Odisha":"M402.9 658.9l6.7-0.2 3-1.6 2.8-2.6 5.1-1.8 1.6-1.8 4.1 0.6 2.5 1.9 2.1-1.7 0.9-4.1-1-0.3 2-5.8-0.6-1.7 1.9-2.1 1.8-1.3 3.7 5.1-0.6 2.9 5.6-2.1 1.1-3.5 2.6 2.2 2.3 0.7 3.2-1.4-1.7-1.7 0.8-2.8-1.4-2 4.1-5.6 2.1 1.1 6.4-3.9-3-3.2 1-1.4 3.4 2 0.6-2.5 3.8-2 1.7 0 2.8 6-0.2-2.8 1.4-0.7 2.9 6.4 4.5 0 1.6 1.9 4-1.4 2.9 0.4 3.5-4.3-0.3-0.8 2.7-3.2 2.3 0.9 1-2 2.4-1.1 2 1.3 1.3-2.5 5.1-5.1 3-1.9 2.9-2.9 5.4-3.9 9.8-5.1 6.4-2.1 10.3-2.8 4.3-2.6 5-6.3 4.4-2.8 2.9-2.2-1.1-4.1 1.5-2.3 8.1-5.8-1-1.8-4.9-0.1-1.7 1.2 1.9-1.5 3.1-0.3 0.3-2.2-3.9-7.5 0.2-3.9 2.8-4.7 6-4.8 2.2-0.9 5.7-0.3 2.3-2.3-1.3-5-4.8-1.1-1-1.6-0.3-3.7-4 1.4-0.2 2-3-1.7 0.8-4-2-1.5-3.8-0.5-3.3-3.9-5.2-2.6-1.8-1.6-2 1-2.2-1.1-2.3-3.2-5-1.2-1.5-2.3-3.2 2.3 1.6 1.9 0.4 3-1.7 2.9 1.8 1.8-0.7 2.5-3.4 4.2-3.5 0-1-2.9-2 0.6-8.7-3.5-3.6 2.6-1.2 2.3-1.7-1.9-4.7-1.7 1.6-4.3-0.2-7.6-3.5 1.4-4.4-0.3-1.9 1.1-6.5-0.2-3.2 2.5-4.1 0.3-3-1.2-2.5-3.3-3-1.5 1 1.8-1 3.2-4.5 0.9-1.8 1.7-5.4 2.9-2.7 5.2 0.1 2.5 1.6 4.5-4 4.2 0.8 1.7-3.1 0.8-1.5 3.9 1.9 3.1-0.2 2-3.5-1.1-0.1 0-0.1 0-2.4 7.7-3.5 0.9-3.3-2.1-9.9 0.7-0.1 2.1-2.3 4.6-2.2 1.3-0.9 2.6-3.6-1.6 0.4 5.6 0.7 2.2-1.3 2.3 3.2 4.1-1.2 3 0.7 4.4-1.1 1.8 0.4 2.9 9.7 2.2-0.7 5-3.1 1.8-1.9-3.3-2.5-1-3.1 2.3-2.3-4.3-2.6-0.4-3.5-2.4-1.5 0.3-2.2-1.7-2.1 1.6 0 0.1-0.9 3.1 0.7 1.7 3 1.4 0.5 1.8 2.4 0.3-0.1 5.2-1 3.9 2.2-0.3 0.8 2.8 1.9 0-0.8 7.3 1.3 2.5 1.1 6.5-2 0.4-0.5 3.7-2.1 1.6-5.8 2.5 0.3 2.8-4.2 4.9-0.7 2-2.7 0.3-3.9 3.3-0.2 2.8-1.3 3.2 0.1 2.4-2.5 2.6z","Andhra Pradesh":"M307 816.9l2.1 2.9 3.3 1.2 5.5-4.9 0.3-1.9 0.6-4.5 3.9-1.9 4.2-1.3 3.1 0.3 5.2 2 2.1-2.6-0.2-1.6 1.7 1 4.7-1.9-1-4.6 4-0.1 0 1.9 4.4-0.6 0.6 2.2 2.8-0.5 0.5-2.4 4.1-1.4 2.7-5.4 1.4 1.5 4 0 1.6-2.4-1-2.8 0.7-3.9-3.4-8-0.4-5.9 1.1-3.7 0.9-7.4-2.7-4.7-2.1-8.4 2.6-11.3 2.5-3.3 1.3-4.9 2-2.8 3.1-2.4 3.6-1.6 4.4-1.1 2.8 0.6 1.7 5 3.3-0.3 2.1-1.2 0.2-3 4-3.9 2-7.3 1.6-2.2 3.8-2 4.9-0.2 4.9 1.1 4.1-1.9 3.2-0.7 8.4-4.6 2.5-0.5 0.1-3.2 1.3-6.1-3.5-0.7 0-1.9 2.2-3.8 6.8-6 4.8-3 8.8-4.1 0.9-1.1 4.2-1.7 5.6-5.1 2.2-4.2 3-2.9 4.4-4.2 8.2-4.1 5.9-3.3 0.6-1.9 6.2-5.8 4.3-5.8 1.8-1.6 1.5-3.3 4.9-5.8-1.9-1.4-2.4 1.1-1 2-2.3-0.9-2.7 3.2 0.3 0.8-3.5 4.3-2.9-0.4-4 1.4-1.6-1.9-4.5 0-2.9-6.4-1.4 0.7 0.2 2.8-2.8-6-1.7 0-3.8 2-0.6 2.5-3.4-2-1 1.4 3 3.2-6.4 3.9-2.1-1.1-4.1 5.6 1.4 2-0.8 2.8 1.7 1.7-3.2 1.4-2.3-0.7-2.6-2.2-1.1 3.5-5.6 2.1 0.6-2.9-3.7-5.1-1.8 1.3-1.9 2.1 0.6 1.7-2 5.8 1 0.3-0.9 4.1-2.1 1.7-2.5-1.9-4.1-0.6-1.6 1.8-5.1 1.8-2.8 2.6-3 1.6-6.7 0.2-4 0.2-3-1.5-2.5 2-0.8 2-2.6-1.5-2.6 1.4 0.8 3.1 3.2 3.8 8.8 3.4-1 2.9-2.6-0.2-0.5 3-5.5 1.2-1.5-0.9-1.9 1.8-0.1 2.9-1 1-4.4-1.5-3.6-2.1-2.3 2.6-4.2 3 5.1 0.5 2.1 1.3-1.2 2.7 0.2 2.1-7.5-3.6-0.5-2.9-3.6-1.6-3.9 1.7-0.6 1.6 1 3.1-0.4 2.3-3.3 3.5-2.2-2-2.5-0.8-3.5 0.9-4.2 1.9-2.8 0.5-0.9 1.2-4.9 0.4-1.1 1.8-0.3 4.8 0.2 4.1-1.8 0.6-3.9-1.1-3.7 1.8 0.5 1.9-5.5 3.6-4.3-2.3-1.5 1.3-4.2-1-4.7 2-0.2 1.2-2.2 3.6-2.9 0.5-5.9-2-2.5 0.9-4.3-0.3-4.5-1.3-8.1-1.1-5.3 1.7-1.4 2.3 1.8 5.5-1.6 0.7 0.1 6.3 0.9 3.4 2.6 1-0.8 2.1 1 2.7-1.3 3.3-3.9 0.6-5.6-2.5-1.2 3.4 3.2 0.5-0.9 5.6-1.8 3.4-0.4 2.5 1.2 2.2 3 1.2-0.6 4.5 3.7 3.5 3.4 0.2 0.7-3.4 6.8 1.9 1.3-1.9 2.2 1.4 0.7 4.2-3.3-0.6-0.1 4.9 1.3 2.2-1.1 1.2-2.3-3.7-4.5 0.5-4.4-1.6-0.7-4.2-3.3 0.9 1.6 2.3-0.5 2.1 3.3 3-1.9 3.3 2.6 2.5 2.8-1.9 0.7-2 4.4 1.2 3.2-0.4 1.2 2.6-0.5 2.4 5.1-2.7 4.8-1.6 1-2.9 4.8-1.4 0.9 2.7 3.4 0.3 0.4 2.4-0.2 2.2 2.5 2.7-0.2 1.8 3.9-0.8 2.3 0.3-0.9 2.4-0.2 4.5 2.4 1.7 4.3 1-2.2 6.6-1.4 2.7-3.4 1-1.3 2.6-1.8 0zM426.8 693l2.5 0.5 0 0.8-0.9-0.7-1.2-0.1z","Karnataka":"M205.1 816.9l3.4 0.6 4 1.8 5 4.9 4.2 0.7-1.6 2.6 1.8 1.3-0.3 2.6 2.1 0 2.8 4.1 1.8 0.2 4.8 2.8 2.3 3.2 2 0.4 2 0.3 3.4-1.5 0 3.7 2.8-0.1 3.4 3.5 2.9-0.3 0.1 2.7 2.8-1 1.5 2.5 6 0.2 2.7 0.6-0.4-1.9 2.3-4.2 3.1-0.6 3 1.2 5.5-1 4.1 1.2 2-5.4 5.5-0.3 1-2.5 2-2.4-0.9-1.3-4.1-1.6-3.1 0.3-1.1-1.4 2.4-1.5 1.9-2.4 0.7-3.7-1.5-0.8 0.5-4.7 4.2-0.1 1.6-2.5 1.1-3.5 1.1-0.2 1.8-0.6 1.6 1.7 2.3-0.5 2.3 2.1 3.1 0.8 0.6-3.1 1.8 0 1.3-2.6 3.4-1 1.4-2.7 2.2-6.6-4.3-1-2.4-1.7 0.2-4.5 0.9-2.4-2.3-0.3-3.9 0.8 0.2-1.8-2.5-2.7 0.2-2.2-0.4-2.4-3.4-0.3-0.9-2.7-4.8 1.4-1 2.9-4.8 1.6-5.1 2.7 0.5-2.4-1.2-2.6-3.2 0.4-4.4-1.2-0.7 2-2.8 1.9-2.6-2.5 1.9-3.3-3.3-3 0.5-2.1-1.6-2.3 3.3-0.9 0.7 4.2 4.4 1.6 4.5-0.5 2.3 3.7 1.1-1.2-1.3-2.2 0.1-4.9 3.3 0.6-0.7-4.2-2.2-1.4-1.3 1.9-6.8-1.9-0.7 3.4-3.4-0.2-3.7-3.5 0.6-4.5-3-1.2-1.2-2.2 0.4-2.5 1.8-3.4 0.9-5.6-3.2-0.5 1.2-3.4 5.6 2.5 3.9-0.6 1.3-3.3-1-2.7 0.8-2.1-2.6-1-0.9-3.4-0.1-6.3 1.6-0.7-1.8-5.5 1.4-2.3 5.3-1.7 8.1 1.1-0.4-9.2 2.8-3.8-3.1-1.3-2.3 0.5-3.8-1.3-1.4-2 5.3-1.4 1.1-3.1-0.8-3.3 1.5-2.1-0.6-3.1 0.3-2.2 0.9-2.7-1-2.1-3-1.6 0.4-2 3.2-4.2 0.8-2.4 5.3-2.5-5.8-1.8-0.8-0.3-0.7-0.2 0.3-3.5 2.5-2.7 1.5-4 2.2-2-3.4-2.7 1.6-1.2-1.1-3.2 1.2-2.6-1.6-0.5-2.6 1-1.7-1.3 0.2-2.9-2.9-1.6-1.6 0.7-0.6 1.6-5.5 6.9-3.4-1.1-1 2.2 1 2.5-1.4 0.9 0.4 3-4.3 1.3-1.1-0.8 1.5 2.4-2.3 1.3-0.9 3.2-0.9-1.2-4-1.3-1 3.2-1.9 0.5-2.9 1.5 0 4 1.2 1 0.4 3.9-4.7-1.7-4.7 1-4.3 0.4-1.2-2.4-2.4 0.9-5.5-3.3-1.8 3 1 2.4 1.5 1-0.9 3.2 1.4 1.8-0.2 4.3-4.1 0.3-2-0.6-3.7 1-1.9 0-0.4 2.9-2.5 0.7-2.9-3.5-5.6 2.8 0.5 2.9-2.1 0-4.6 1.8-2.1 4.1-1.8 0.9-0.8-2.5-6.9 2.5 0.5 3.2-0.5 4 1.8 2.1 3.2 0.3 0 3.2-3.3 2.2 2.8 1.2-2.4 4.3-1.2 4.3-3.2 0.6-0.9-1.1-2.6 1.9-0.2 2.1 3.6-0.4 1.3 4.5-0.8 1 0.7 3.1 1.4 0.6 0.1 2.8-2 1.2 1.7 1.7-1.3 2.9 0.7 1.7-2.8 3.6-3.6 0.8 1 3.6 4.4 2 0.2 2.9 2.6 3.7 1.2 2.8 1.4 6 0.8 1.1 1.4 6.3 2.1 1.9 2.7 9 1.4 9.9 1.7 7.5 1.5 6.9z","Goa":"M181.3 750.5l3.6-0.8 2.8-3.6-0.7-1.7 1.3-2.9-1.7-1.7 2-1.2-0.1-2.8-1.4-0.6-0.7-3.1 0.8-1-1.3-4.5-3.6 0.4-3.8 1.3-1.6-4.1-2-0.3-5.7 0.8 2.4 7.3 5.2 1.9-1.5 2.4 2.9 9.4z","Kerala":"M272.6 953.7l5-6.5 0.2-2.3-3.1-4.9 0.9-0.9 1.8-3.3-1.9-1.4-1.4-2.6 1.7-1.8 2-2.5 0.4-4.4 1.7-3.7 1.9-3.3-2.5-2.4-1.5 0.9-3.1-1.2 2.4-5.6-1-2.4 1.5-4.7 0.2-2.8 0.6-3.4-3.3-3.9-2.7 1.3-1.2 1.7-2.1 1.3-2.5-1 0-0.1-0.3-0.1-1.7-2.5-0.6-2.5 0.7-5.3 2.2-5.8-2.4-2.7-5.3-2 2.9-4.4-1.7-2.7 0.3-2.2-2.3 1.4-5.7-0.2 2.4-2.1 0.8-2.7-2.6-1-6.9-4.2 4.4-2.3 1.2-2.1-0.1-2.7-2.9 0.3-3.4-3.5-2.8 0.1 0-3.7-3.4 1.5-2-0.3-2-0.4-2.3-3.2-4.8-2.8-1.8-0.2-2.8-4.1-2.1 0 0.3-2.6-1.8-1.3 1.6-2.6-4.2-0.7-5-4.9-4-1.8-3.4-0.6 4.4 10.5 0.8 0.9 3.7 9.2 1.1 2.5 1.5 0 3.2 4.6 0.9 0.1 4.4 4.7 0.2 0 0.6 0.1 1.9 6.8 2.4 1.6 3.9 9.3 2.5 10.2 1.4 3.2 4.4 9.3 1.8 6.1 1.6-0.4-1.4 0.4 3.5 12.1 1.1 9.3 0.9 3 4 8 2 6.7 4.1 3.8 0.6 1.2 7.8 9.6zM225.9 848.8l-0.6 0.1 0.1-0.6z","Telangana":"M286.3 643.9l1.6 0.5-1.2 2.6 1.1 3.2-1.6 1.2 3.4 2.7-2.2 2-1.5 4-2.5 2.7-0.3 3.5 0.7 0.2 0.8 0.3 5.8 1.8-5.3 2.5-0.8 2.4-3.2 4.2-0.4 2 3 1.6 1 2.1-0.9 2.7-0.3 2.2 0.6 3.1-1.5 2.1 0.8 3.3-1.1 3.1-5.3 1.4 1.4 2 3.8 1.3 2.3-0.5 3.1 1.3-2.8 3.8 0.4 9.2 4.5 1.3 4.3 0.3 2.5-0.9 5.9 2 2.9-0.5 2.2-3.6 0.2-1.2 4.7-2 4.2 1 1.5-1.3 4.3 2.3 5.5-3.6-0.5-1.9 3.7-1.8 3.9 1.1 1.8-0.6-0.2-4.1 0.3-4.8 1.1-1.8 4.9-0.4 0.9-1.2 2.8-0.5 4.2-1.9 3.5-0.9 2.5 0.8 2.2 2 3.3-3.5 0.4-2.3-1-3.1 0.6-1.6 3.9-1.7 3.6 1.6 0.5 2.9 7.5 3.6-0.2-2.1 1.2-2.7-2.1-1.3-5.1-0.5 4.2-3 2.3-2.6 3.6 2.1 4.4 1.5 1-1 0.1-2.9 1.9-1.8 1.5 0.9 5.5-1.2 0.5-3 2.6 0.2 1-2.9-8.8-3.4-3.2-3.8-0.8-3.1 2.6-1.4 2.6 1.5 0.8-2-2 0-1.5-8 0.3-3.8-3.5 0.9-0.3-2.1-2.9 1.1-0.3-4.4-1.2-4.1-2.2-2.6-5.5-3.5-2.5 0.7-2.9-3.5-4.8 1.3-3-2.9-3.2-1.7 1.4-1.3-0.6-5.4-2.5-2.1 2.1-1.9 1.6-7.6-1-2.3-2.5-1.3-1.7-2.2-1.9-1-8.3 3.5-3.2-2.4-3.4-0.5-1.9 4.3-2.9-2.4-4.7-0.6 0.5-3.3-2.9-1.1-0.6-2.3-8.1-1.9-4.3 0.2-1.5-2.1-2.3-1 1.8 4.2-0.7 2.1-2 0.7 0.9 2.7 0.1 4-3 1.7-0.5 3.6-0.5 2.5-4.1-1-2.9-2.4-2.5 1.3-0.1 4-1.9 3.3 1.4 5.3 3.2 2.1-3.3 1.2-1.6 3.9-1.7 0.5 0.3 3.5-4.4 0.2-0.3 3.3-1.8 2.3z","West Bengal":"M606.7 535.5l1.4-2.1-0.1-2.8-2-0.5-2.1 5zM587.3 537.4l5.8-1.2 3.4-1.5 5.1-4.4 3.3-6 3.7-2.8-1.6-2.7-3.6-0.5-0.6-1.3 2.6-0.6 3.1 2.4 1.1 2.8-0.4 2.4-1.8 2.4 1.9 5.5 1.5 7.4 1.3-3.7-1.1-1.9 2.8-2.5 1-2.9 1.6-0.7 2.7 2.1 3-3.3 3.9-2 0 2 2.7 1 2.4-0.6 2.4 1.3 1.8-1.6-0.4-5.8 0.3-2.6-2.1-2.5 0.1-4.7-2.2-7.2 1.1-1.4-1.5-2.1 1.7-2.8-3.4-4.1 2.6-7.7-4-1.6-3.1 0.7 1.6-7-1.2-2.2-4-3.5-0.7-3.1 1.2-4.9 3.8-1.6 0.4-4.1-1.4-2 1.5-1.7-0.2-3.6-1.8-2.3-3.7 0.5-5.4-2.9-1.5-1.5-6.1-2.2-3.2-6 1.3-2.6 3.2-3-1-1.9 2.6-1.5 1.6 2.4 3.5-2.7 1.7-3.6-0.5-4 9.1 0 2.1 1 3.2-0.3 2.3-3.2-4.4-3-0.9-5.3-5 1.5-6.1-3.9 0.3-2.3-5.7-4-3.7-0.4-1.4-1.2-0.1-3.3 2.5-7.4 5.3-2.4 1.5-3.7 3.4-1.1-0.9-3.2-4.6-1.3 2.1-4.9 0.5 2.7 3.4 2.8 5.2 3.1 1.7 2 5.1 1.6 1.8-2.3-2.3-1 2.2-2.2 3.4 1.8 1.8 8.5 2.3 0.5 3.5 3.8 5.9 0.1 3.3-1.9-1.3-3 0.8-2.5 2.9 1.9-0.9-1.6 2.5-4.5 1.8-1-0.2-1.1 1-6.7-0.5-2.8-2.7 0-3.8-1.9-2.7-2-2.9 0.5-2.4-1.9-3.5 1.6-3.9 0-1.2-1.1 0-1.7-5.1-3.5-1.6 1-0.1-4.9-4.3-1.1-3.8-1.6-1.9 0.4-3.3 3.6-4.4-2.1-3.8 0.8-1.7-0.9-1.8-2.8-1.4 3.7 3.9 5.4 2 6-0.8 4.5-1.5 3 3.9 3.1 1.2 4.2-4 2.7-2.3 2.5-2.9 1.2-3.8 3.4 0.1 0.3-0.4 1.1 0.2 0.2-0.8 1.9 0.2 1.5 1.9 0.8 2.3 4.8 2.5 0.8-0.9 3.4 1.5 3.8-3.3-1.9-2.9 1.5-2.9 2.7 0.5 2.5 1.9 1.4-0.9 1.9-1.7-0.7-1.6 0.2 2.1 0.3 0.1 3.4 0.4 1.9 4.8 3.8 0.2 1.7-2.1 2.3-1.6 3.6 2.2 0.8-0.6 5.1-3-0.5 0.3 6.6-2.9 4-2 0.2-0.3 3-5.7 6.1-3.2-1.8-3.1 0.4 1.8 3.9-1.8 1.5-3.1 0.1-1.4 1.4-5.1-2.3-3.5 1.6 0.7 2.2-0.7 2.2-2.7 0-6.9 2.1-3.6 3.4-1.7 4-4-1.9-0.6-3-2.3-0.2-1.2 2.2-4.7 0.5-0.8 1.8 0.7 2.6-2 2.7 2.1 3.4 4.7 0.7 6.1 4.8 7.8 0.1-2 2.2-0.5 4.5 4.3 2.4 2.4 1.9 0.6 2.7 3.3 0 1 2.9-1.1 1.9 2.5 0.9-0.4 2.4-3.2 3.5 3.3 3.9 3.8 0.5 2 1.5-0.8 4 3 1.7 0.2-2 4-1.4 0.3 3.7 1 1.6 4.8 1.1zM633.7 532.1l0.6 5.4 1.7-1.4zM626.4 529.2l-1.8-1.2-0.7 5 1.7 2.9 1.8-0.2zM631.5 527.7l-1.9 0-1.8-0.4 3.9 5.1z","Dadra and Nagar Haveli and Daman and Diu":"M154.9 585.6l-2.4-2.5 1-2.9-3.8-1.2-3.3 1 0.9 2.8 0.1 2.5 5.2 1.4zM145 574.6l-1.5 0.3-0.3 2.7zM85.5 565.6l1.6 1.3 0.8-1.3z","Puducherry":"M355.9 876.2l0.1-4.8-3.1-0.3-0.8 2.1 3 1.5zM225.9 848.8l-0.5-0.5-0.1 0.6zM354.7 845.1l1-3.5-1.7-0.1-3 2.5zM426.8 693l0.4 0.5 1.2 0.1 0.9 0.7 0-0.8z","Lakshadweep":"M150.1 954.3l-1.1-0.1 0.7 0.3z","Arunachal Pradesh":"M727.5 362.9l2.5 0.1 5-1.2 2.6-1.1 3.6 0 2.8-1.7 0.5-0.8 6.4 1 4.1 3 1.3-0.3 10.2-1.2 2.2 0.7 5.9-1 0.9-0.9 4-2.5-0.7-2.8 5.6-6 6.9-6 1.4-0.5-1.6-3 0.8-0.8 3.9 1.9 2.9 0.6 11.8-5.8 8.6-3 5.2-1.8 2.3 1 3.9-1.4 0.2-0.1 2.7-2.5 6.4-0.5 4.6 0.4-6 7.8 0.2 3.7 2.9 2.6 0.2 3.7 1.8 0 2.3 2.3-1.8 2-3.1 1.3-3.4 0.1-3.3 1.2-3-1.1-1.5 0.7-1.1 3.8-2.2 1.2-0.2-0.4-3.4 2.6-1.8-0.1 0.9 3.8-0.8 2.6 1 5.5 2.1 1 3.8-1.5 2-4 3.4 0.1 2.3-3.1 1.9 0.3 1.7-4.1 4.4-1.2 2.3-4.3 2-1.4 6.6-2.5 6.1-0.1 3-2.3 5.7 0.6 2.7 3-0.7 2.4 3.7 1.1 2.4 2.2 3.1-1.7-2.2-2.4-3.9-6.4-1.9-1.8 1-1.9-2.2-4.1 1.2 0.6 3.9-4.7 3.8-2.1 3-3 3.7-0.3 0.3-3.2-1.7-1.9 0-3.3 1.2-2.2-4.5-2.5-1.5 0-2.5-2.4-2.8 1.8-3.1-2.4-3.4 0.5-3.6-3.2-2.5 0.1-2.2 1.5-5.9 1 1.8-3.4-1.4-1 5.1-4.2-0.7-1.7 3.4-1.1 0.7-2.8-2.1-2.9-0.6-3-2.5-2.3-2.7 0.2-3 3-2.9-3.7 2-3 3.9-1.1 1.5-2.9-4.7 0.7-1.9-4.5-2.7-3.4-4 2.8-2.3-0.4-5.4 3.2-3.4 2.8-1.6 0.2-2.5 6.1-5.6-0.5-0.5-2-11.5-2.6-2.5-1.5-3.4-3.6-3.1 1.7-0.5 1.8-3.9 0.1-2.2 2.5-2.1 0.2-3.2 3.8-0.8 2.8-4.8 4-1.1 4.4-3.5 0.2-6.8 1.7-4-0.9-4.6 1.5-1.9 4.6-2.9 2.5 1.3 3.1-6.1 1.3-3.8 3.4-2.9 0.1-3.4 2.6-0.8 2 2.1 3.1-1.9 2.7-3.3 2.6-2.8 0.2-4.8 1.2-1.6-2.8-3.1 0.8-3 2.7-2.1-0.4-3.2 1.7-1.7-3-5.9 0.3-0.1 3.3-2.1 2.4 0.2 1.6 2.8 3.5 8.6 0.7 2.2-0.9 1.2 3 0.6 4.2-1.4 3.9 0.2 3.3 2.2 1.9z","Assam":"M733 451.3l3.9-0.2 0.4 3.3 2.9-0.9 0.6-2.3 1.9-0.3 0.3-2.5 2-0.7 2.2-5.2 1.2 3 2.9 1 3.4-0.7 1.2-4.4 1.2-0.9-0.1-4.5 0.7-3.4 2 0.5 2.3-4-0.1-1.9 3-5 1-3.8 2.7-2.3-0.3-4.2-4-3.7 3.1-3 2.5-1.4 0.9-1.8 4.9-4.1-0.7-1.7 2.9-2.3 0 4.1 3.2 0.2 2.9-2.4-0.7-1.9 1.5-6.8 3.1-4.9 1.7-1.1 0.7-3.4 3.1-3.6 0.9 3.4 2.5-2.5 0.1-2.6 5.6-3.8 4.5-0.9 1.6-1.6 2.3-3.8 1.8-1.3 1.8 1.2 3.5-1.6 3-2.5 1.8 0.1 3.4-2.6 0.2 0.4 2.2-1.2 1.1-3.8 1.5-0.7 3 1.1 3.3-1.2 3.4-0.1 3.1-1.3 1.8-2-2.3-2.3-1.8 0-0.2-3.7-2.9-2.6-0.2-3.7 6-7.8-4.6-0.4-6.4 0.5-2.7 2.5-0.2 0.1-3.9 1.4-2.3-1-5.2 1.8-8.6 3-11.8 5.8-2.9-0.6-3.9-1.9-0.8 0.8 1.6 3-1.4 0.5-6.9 6-5.6 6 0.7 2.8-4 2.5-0.9 0.9-5.9 1-2.2-0.7-10.2 1.2-1.3 0.3-4.1-3-6.4-1-0.5 0.8-2.8 1.7-3.6 0-2.6 1.1-5 1.2-2.5-0.1-1.7 1.6-2.2-0.4-2.7-2.1-5.8 3.6-2.3-0.3-4 1-2.6-1.6-2.2 2-3-1.1-4.2-0.3-1.3 1.3-3.1 0.2-7.1 0.2-5.3-1.5-3.9-3-2.4 1.5-3.2 0.1-1.1 2.8-4.4 1.5-5.7-0.1-0.3 1.2 0.5 2.8-1 6.7 0.2 1.1-1.8 1-2.5 4.5 0.9 1.6 4.8 7.6-1.4 2.1-0.4 5 1.7 3.8-1 5.1 0.6-0.3 0.2-2.5 4.4-1.9-3.8-4 4.9-6.2 2-1.5 1.8 0.5 7.6-1.7 5.9 2.5 2.7-1.2 6.9 0.2 2.4 2.1-0.5 2 4.1-0.9 2.3 4.4 3.5-4 3.3 0 4.1-6.5 4.3 2.2 0-2.2 3.1-2.8 1.3 2.5 8-0.1 1.3-1 3 0.4-3.3 3.1 1.2 2.2-1.6 3 0 4.8 2.2-1.4 6.6-0.2 1.9 3.4 2.4 2.2 2.3-0.7-2.7 3.6 2.5 1.1 4.2 5-1.5 2.6-2.4 1-1.2 2-2.5 0.5-1.8-0.3-1.7 2.6 2.8 5.1-4 0.9-2.7-2.2-1.9 0.6 1.8 5.4-1.2 1.9-1.2 5.6 1.4 4.9-1.3 2.4z","Nagaland":"M821 358.1l-3 2.5-3.5 1.6-1.8-1.2-1.8 1.3-2.3 3.8-1.6 1.6-4.5 0.9-5.6 3.8-0.1 2.6-2.5 2.5-0.9-3.4-3.1 3.6-0.7 3.4-1.7 1.1-3.1 4.9-1.5 6.8 0.7 1.9-2.9 2.4-3.2-0.2 0-4.1-2.9 2.3 0.7 1.7-4.9 4.1-0.9 1.8-2.5 1.4-3.1 3 4 3.7 0.3 4.2 1 2.2 3.2 1.4 1.8-3.7 4.2-5.1-1.2-2.6 5.2-0.6 2.1-0.3 3.1 1.6 2.4-1 0.7 1.8 3.3-0.2 3-1.1 2.1-2.3 1.9 0.8 0.1 2.6 3.7 1.9 4-1.6 2.3-3.2 1.6-2.6 3.2-2.5-0.8-5 3.3-3.3 1.8-2.8-2-1.1 0.1-8.2-1.8-3.3 5.2-7.9-1-5.5 0.8-2.6z","Meghalaya":"M659.6 410.5l-1.7 2.9 0.6 3 4.2-0.1 4.2 2.6 3.7 0.7 3 0.4 3.4 1.5 2-0.8 5.5 0.3 2.6-0.8 2.3 0.8 3.5-0.4 3.4-1 5.1 0.2 3.1-1.2 0.8 1.9 3.4 1.4 3.4-1.4 1.2 1.7 3.1-1.6 8.2-0.5 1.9 0.1 3.7 2 6.8 3.1 1.7-2.6 1.8 0.3 2.5-0.5 1.2-2 2.4-1 1.5-2.6-4.2-5-2.5-1.1 2.7-3.6-2.3 0.7-2.4-2.2-1.9-3.4-6.6 0.2-2.2 1.4 0-4.8 1.6-3-1.2-2.2 3.3-3.1-3-0.4-1.3 1-8 0.1-1.3-2.5-3.1 2.8 0 2.2-4.3-2.2-4.1 6.5-3.3 0-3.5 4-2.3-4.4-4.1 0.9 0.5-2-2.4-2.1-6.9-0.2-2.7 1.2-5.9-2.5-7.6 1.7-1.8-0.5-2 1.5-4.9 6.2 3.8 4-4.4 1.9z","Manipur":"M762 458.8l3.9-2.2 1.1 0.5 2.7 4.3 3.6-2.3 3.6 0.2 2 2.6 2.6-0.9 3.7 0.9 4.3 2.5 0.4-2.6 2-3.5 0.5-2.6 1.1-4 3.5-6.7-1-1.9 4.9-4.9 0.3-2.3 2.5-1.5 0.1-2.7 1.7-1.7 1.7-4.9-0.2-2.6-2.5 0-2.3-3.3 3-7.7-3.7-1.9-0.1-2.6-1.9-0.8-2.1 2.3-3 1.1-3.3 0.2-0.7-1.8-2.4 1-3.1-1.6-2.1 0.3-5.2 0.6 1.2 2.6-4.2 5.1-1.8 3.7-3.2-1.4-1-2.2-2.7 2.3-1 3.8-3 5 0.1 1.9-2.3 4-2-0.5-0.7 3.4 0.1 4.5-1.2 0.9-1.2 4.4 0.4 5.9-1.4 4 7 2.2z","Tripura":"M730.6 442.6l-1.8-0.5-0.5 3.3-2 1.6-3-0.2-1.5 1.4 0.6 2.5-0.6 5.2-1.9-2.6-3.5-2 0.3 3.5-3-1.5-0.8 2.8-4.8 1.3-2.9 2-2.3 0.2-2.4 3.8 0.8 1.6-0.6 3.2-2.2-0.3 0.2 4.9 2.8 3.5 2 6.9 4.1 0.6 1.6 2.5 1.1 6 1 1.1 4.3-0.7 2.6-2.5 0.4-2.6-1.8-4 2.4-3.5-1-4.7 1.9 2.3 2.3 0.6 0.9-1.8-1.1-6.9 3.7 1.6 1.8-3 1.8 0.8 2.6-0.6-0.2-2.9 2-3.2-0.3-4.5 0.5-4.5-1.1-2-2.3-1.4 1.3-2.4z","Andaman and Nicobar Islands":"M748.1 924.9l-2.1 0.6 0.2 2.7 3-0.3zM739.9 874.1l-4.3 3.5 0.2 3.5 1.4 3.6 3 0.9 2-4.9-0.3-3.2zM743.5 855.3l-1.6 3.4 0.3 1.6 2.8-0.8zM747 834.8l-2.9-1.1-1.1 3.4-0.7 7.8-2-1.9 0.5 5.9 3.5 6.6 2.6-3.3-2.8-1.3 2.9-1.4 1.1-5.7-2.6-2.7 2.3-2.3-1.5-1.1 0.7-2.8zM779.8 985.7l-5 1.4-0.9 2 0.7 3.1 1.5 1 2.5 6.8 2.4-0.8 1.1-4.7-1.3-7.8zM775.6 979.4l-2.7 4.1 0.8 2 2.3-2 0.9-2zM750.3 833l0.2-2-1.2 0-0.7-0.4-2.1 2.1 0.9 1.9 2.7 0.8zM750.6 830l3-6.5-0.5-2.4 0.3-3.7-1.3-4.4-2-0.5 1.6-4.7 1.5 1.1 2.3-2-0.1-3 1-2.9-1-2.2 0.3-5.7-1.6-1.4-1.7 2.3-1.9 0.8-0.9 2.6-0.6 8.6-1 2.8 0.2 4.9-2 0.8 0.5 3.5-1 5.5-0.4 6.6 0.6 1 1.8-0.5 0.9-0.1 0.7 0.5z","Uttar Pradesh":"M306.7 365l4.1-1.3 1.1 1.8 4.6 1.7 7.1-0.2 2.8 2.5 4.1 0.9-0.6 3.1 4.4 4.7 0.1 3.3-4.4 4.8 0.6 3.9-1.9 1.8-0.3 2.6-1.6 1.3-3.7 6.4 1.4 3.4-2.8 0.5-1.9 1.5-6.2-0.5-1 1.5 0 1.8-0.7 1.1-1.2-0.3-0.5 0.6 0 0.6 0.1 2.9 1.5 4.1 1.6 2.8-2.2 0.7-1 0.5-0.1 0.5 0.3 1.9-5.3 4.6 0.6 1.1 2.6 5.9-0.3 7 3.1 2.5-1.2 1.6 1.9 2.1 3.3-4.2 2.6 1.2 3.6 4.2 3.1 1.6 5-5.6 0.5-2.3-0.1-0.8-2.2-0.6 1.2-2.9-2.1-3.1-4 1.4 0.9-3.5-0.3-5.1-2.8-1.2-1.4-2.1 0.2-3.7-2.4-4.7-1.4-2.2 4.4-3.5 3.5 1-1.3-3.5 4.7-1.9 1.7 0.8-1.9 3.5 2.5 1.3-2.8 5.3 0.3 1 1.5-1.6 4.1-0.5 2 3.7 3.5-0.2 2.4-1.1-0.7-1-0.3-0.2-0.5-1.9-0.4-1.1 0.5-1.7 2.3-0.2 2.4 2.6-1.3 2.8 0.4 2.1 2.6 0.9 2.4-3.1 3.1 1.7 2.3-0.6 2.8 1.3 0.4-3.1 5.4-5 2.2-0.3 3.5-1.5 2.9 0.3-0.1 3.4 2.8 1.5 0.8 2.2-2.4 1.7-1.8 2.2-0.8 1.1 2.3 0.4 1.8-1.9 2.3 3.1 0.7-2.2 2.8-1.6 3.7 0.8 0.3-1.7 3.6-2.3 1.1 4-1.5 1.1 0.9 3.5 2.6-1.3 2.7 0.5 2.6 1.7 1.2-0.3 3.1-4.8 0.5-3.7 3.4 1.2 3.3-0.6 1.2-1.3 2.6 0.9 1.3 3.3 3.8 1.9 3 0.5 1.5 4.8 4.6 0.9 3.7 0.8 2.4 6.2 3.7 0.4 0-1.9 3.2-0.8 4.4-0.7 1.2 2 1.9-0.2 0.8 2.2-1.6 2.6-1 3.9 1.7 0.3-0.7 6.7-2.5 1.4 4.6 5.4 4 2.9 4.4 0 3.5-1.5 3.7-6 2.5-5.5-0.9-1.6 0.5-6 3.1-0.9 0.7-0.9 0.2-3-1.2-3.1-2.9-1.5-1.3-7.6-0.1-5.8 5.7-4.2 3.4-1 2.8-2.4 1.1 0.5 2.1-1.2 2.6-4.2 4.5-2.6-0.2-1.9 2-1.2 2 2 3.4 0.1 0.5-2.5 6.7 2.1 1.3-1.8 0.8-2-4.7-3-3.6-2.5-1.7 0.4-7.3-5.2 1-4 2.7-1.5-0.6-3.8-7.6-2.3 0.2-2 4.2-1.6 1.9-2.7 5 1.1 4.2-1.1-2.7-1.7-2.1-4.1-6-2.9-0.4-5.2-2.6-1.3 0.9-3.1-2.6-3.4-1.4-2.1-0.9-1.2-6.5-3.3-6.7-0.4 0.5 2.3-2.1 2.6-1.6 0-3.1-4-4.6 0.1-3.2-1.7-6 0.5 0.7-3.4-1.5-4-1.3-0.6-6.4 1.4-7.4-5.6-2.6-0.7-1.6-2.1-3.3 0-2.3 2.4-4.2-3.3-8.1-4.4-1.6-3-3.2-1-2.6-3.1-0.6-2.4-4.9-1.5-10.2-5.6-1.4-2.6-3.6-1.7-2.7 2.3-4.4-0.1-1.2-2.8-4.7-4-1.7-0.4-1 3-2.4 0.9-4-5.6-4.2 1.1-2.9 0.3-4.9-1.8-0.6-1.9-4.4-1.3-3.5-2.7 0.3-1.6-3.6-1.8-1.8 1.2-1.5 0.5-1.5-3-3.6-2.1 2.8-2.8 2.3-3.1-3.8-1-5.6-3.2-2.5-2.9-0.7-2.9-5.3-2.5-4 2.1-2.2 2.9-3.3 2.5-2.9-4.6-3.2 1.4-3.2-7.4 2.6-7.3 1.8-0.6 3-4.5-7.2-3-1.9-2.6-2.5 0 0.1 0.9 0.1 2.4-3.9 5.1-6.9 7.8-1.6 4.6-1.7 1.7 1 2.5-1.3 1.8 0.7 5.2-0.1 4.6 0.8 1.8-0.3 4.5 0.7 4.6 2 4-0.5 2.3 0.1 0.7-0.3 1.3 0.5 0.9 2.2 2.1 0.6 2.3 0.7 1-1.3 1.5 1.5 1.6 4.8 5.1-0.2 5.7-0.7 4.1 1.9 3.3-0.3 2.1-3.3 2.4-2.3 0.2-1.9 1.8 2.1 4.9-0.4 4.4 3 2.3 6.3 7.2 0.4 2.5-3.3 1.9 3.4 4.9-5.2 2.3-2.8 2.4 1.7 3 2.2-2.6 5.9-1.9 1.2-2 6.8 1.5 3.8-0.2 1.2-1.8 3.6 1z","Rajasthan":"M188.4 490.3l2-1.7 3.7 0.9 6.9-4.4-6.2-3.3 1.2-3.3 6.2-4 2.2-0.3 2.3-3.8 0.5-3.3-1.1-3.5 2.2-5.4-2.9-4.5 0.8-1.3-1.2-1-3.4 0 0.8-3.2 2.2-2.8-1.2-1.5-3.5-0.4 2.7-3.4-0.4-2.5 0.9-2.5 2.6 3.4 3.1-2-0.4-2.3-3.6-1.2-1-3.3 2.3-1.1 1.7 2.5 2.4 0.4 2.3-1.1 0-3 2.3-2.3 4.9 0.6-0.4 2.2-4.7 6.8 8.2 2.2 2.9-0.7 1.7 0.7 5.4-2.6 1.2 3.1 2.9 4.1-0.6 3.3-3.4-0.3-1.8 1.8 2.6 5-1.9 3.5 2.6 2.8-4.1 3-5.4-1.9-1.9 3.5 3.1 1.9 0.6 2 3.2 1.6 3.2-3.9 4.4-1 3.1-5.5 2.6-0.7-0.3-3.6 2.9-0.5 3.3-1.2 5.5 1.4 2-0.2 2.3-2 0.9 2.6 3.9 2.5 2.4-0.4 1.2-2.8-1.8-2-1-2.8 0.4-2.6-0.8-3.2 1.3-0.5 3.6 2.9 2.7-3.2-1-5-2.7-1.7-2.7 0.5-1.6-2 4.4-2.1-2.7-3.1 0.5-2.7 3.8-1.1 2.6 0.7 2.6-1.9 2.9-0.1 1.3 1.1 2.5-1.2 0.5-3.5-1.3-6.3-1.6-0.6-2.5 1.7-0.3 2-4.2-0.6-4.2 1.7-2.7-1.6-2.9 0.4-2.7-0.9-2.3-2-2.4-3.9-0.4-4.8 1.2-5.7 3-2.3 2.2 0.3 2.2-1.4 2-3 1.5-2 2.9-1.3 3.6-2.8 4.7-1.8 3.1-3.3 1.9-1.3 3-0.3 6.3-4.2 2.3-0.4 2.5-3.7 3-1.2 2.6 0.6 0.7-4 3.4-1.2 1.4-3-3.6-1-1.2 1.8-3.8 0.2-6.8-1.5-1.2 2-5.9 1.9-2.2 2.6-1.7-3 2.8-2.4 5.2-2.3-3.4-4.9 3.3-1.9-0.4-2.5-6.3-7.2-3-2.3 0.4-4.4-2.1-4.9-7.2-0.8-2 5.6-2.7-2.5 1.6-3.9-0.3-5.1 1.1-4.9-3.5-2.8-1.7 2.5-3.3 2.1-0.6 2.4-3.9 1.4 0.1-2.1-7-4.9 1.5 1.8-1.3 3.7-1.8-1.7-3.1 2.4 0.4 3.2 1.7 2.3-1.5 1.3-3.1-1.5-3.1-0.4-1.2-2.6 1.2-0.1 1.1-4.3-0.3-2.2 1.7-3.3-4.9-5.8-6.8-4.5-1.4-2.8-1.9-0.4-1.2-7.6-1.3-3.1 1.6-1.6-2.6-3-1.6-0.1 0.4-6.8-1.7-0.9-3.2 0.9-4.9 1-0.9-2-2.8 0.2-0.7-2.8-2.6-1.5-1.9 1.5-5.6-0.1-0.5-3.3 1.1-2.5-1.4-1.1 1.3-6.6-4.2 0.4 0.2-2.5 2.3-1.9-1.1-2.5-2.4-0.2-4.5-0.2-12.3-0.8 0.3-2.6 2.2-2.4-0.2-2.6-4.9 4.4-6.4 1.7-6 2.5-3.5 13-6 11.7-2.4 2.8-1.8 4.3-6.5 2.8-2.1 1.9-7.8 3.8-3.1 3.9-2.9 9.4-2.3 2.8-4.1 3.6-2 2.9-1.4 7.2-0.2-1.5-6.3 2.6-8.7 0.2-5.3 1.2-9.1 4.4-4.5-0.4-2.2-3.7-0.2-3.2-2.8-3-2.4-0.9-4.1 0.8-4.4 3.9-2.8 3.2-3.3 8.3-2.7 2.2-2.2 3.2-8.4 7.4-2.2 5.9-0.9 7 0.8 2.1 6.4 2.9 2.1 2 2.9 0.6 5.2-0.7 3.5 1.6 0.4 6-0.4 4.1-1 3.2-1.7 2.5 0.4 4.8 5.2 7.6 3.6 1.3 4.4-0.3 2.3-1.1 2 1.3-0.3 9.3 2.6 3.9 4.2 4.4 1.4 6.9 5.3 8.8 2.3 0.8 3.1 1.2 2.7-0.4 3-1.7 4 0.1 1.4 1.2 4.1-1.2 3.9 0.1 4.2-1.3 3.3 3 5.1-0.4 0.6 2.3 4.4 4.8 0.6-2.7 5 1.2 1.3 3.2 7 0.2 1.3-3.9 2.6-0.6-0.3 3.3 2.2 1.4-2.5 5.3 1.8 2.4 2.6 1.5 0.9 2.5 2.3-1.7 2.6 0.4 0.4 3.9-1.2 0.6-0.3 2.9 3.2 3.6 1.5 3.2 1.5-1.5 2.5 1.1-0.8 5.7 3.9-0.2 2.2 0.9 1.8 3 2.1-1.5 0.7 1.4 4.8 2.4-0.4 3 3.7-0.3z","Delhi":"M280.2 307.5l-1.5-1.6 1.3-1.5-0.7-1-0.6-2.3-2.2-2.1-0.5-0.9 0.3-1.3-0.1-0.7-2.9-0.2-4.6 1.6-0.8 0.4 0.9 3.5-0.6 1-2 1.3-1.2 2.8 1.1 1.6 3.8-1.3 2.6 1 0.7 0.8 1.7 2.9 2.4-2.7z","Haryana":"M194.7 258.4l1.1 2.5-2.3 1.9-0.2 2.5 4.2-0.4-1.3 6.6 1.4 1.1-1.1 2.5 0.5 3.3 5.6 0.1 1.9-1.5 2.6 1.5 0.7 2.8 2.8-0.2 0.9 2 4.9-1 3.2-0.9 1.7 0.9-0.4 6.8 1.6 0.1 2.6 3-1.6 1.6 1.3 3.1 1.2 7.6 1.9 0.4 1.4 2.8 6.8 4.5 4.9 5.8-1.7 3.3 0.3 2.2-1.1 4.3-1.2 0.1 1.2 2.6 3.1 0.4 3.1 1.5 1.5-1.3-1.7-2.3-0.4-3.2 3.1-2.4 1.8 1.7 1.3-3.7-1.5-1.8 7 4.9-0.1 2.1 3.9-1.4 0.6-2.4 3.3-2.1 1.7-2.5 3.5 2.8-1.1 4.9 0.3 5.1-1.6 3.9 2.7 2.5 2-5.6 7.2 0.8 1.9-1.8 2.3-0.2 3.3-2.4 0.3-2.1-1.9-3.3 0.7-4.1 0.2-5.7-4.8-5.1-2.9 1.3-2.4 2.7-1.7-2.9-0.7-0.8-2.6-1-3.8 1.3-1.1-1.6 1.2-2.8 2-1.3 0.6-1-0.9-3.5 0.8-0.4 4.6-1.6 2.9 0.2 0.5-2.3-2-4-0.7-4.6 0.3-4.5-0.8-1.8 0.1-4.6-0.7-5.2 1.3-1.8-1-2.5 1.7-1.7 1.6-4.6 6.9-7.8 3.9-5.1-0.1-2.4-1.7-2.3-3.6 0.6-5.9-2.1-2.7-2.7 1.5-1.4-0.1-2.8-4.3-2.3-3.3-5.3-1.4 1-2.8-1.2 2.1 2.5-0.3 2.8-0.2 2.6 2.9 2.4-0.5 5.3-0.3 0.6 0.3 0.6-4.9-0.1-1.1 3.6-4.5 2.9 2.4 3.2-0.1 0.1-1.9 1.6-3.3 0.1-1.7-1.6-4.7 1.9-2.5 5.7 1.2 3-3.4 1-1.6 2.2-3.1 0.7-5.1-3.3-1.7 0.3-4.2 2.6-3.7-2.4-3.4 3.9-1.4 4.8-4.1-3.8 2.3-2.9-1.6-3.2-2.2 0.4-3.6-1.3-2.1-2.8-3.6-1.5-3.2 0.6-1.8 2.3z","Sikkim":"M624.8 354.5l2.1-1.5 0.3-2.1 3.1-0.9 0.5-1.5-3.8-3.3-0.9-5.1 2.6-3.5 0.1-5 1-1.4-1.6-2.5 0.3-2.1-2.7-2.9-4.2-0.8-3.7 1.5-0.8 1.3-8 2.6-0.2 5.2-2.5 5.8-2.1 4.7-0.2 8.9 1.8 2.8 1.7 0.9 3.8-0.8 4.4 2.1 3.3-3.6 1.9-0.4z","Bihar":"M466.6 442.1l6.6 0.7 4.7-1 1.9-0.5 2.2-3.1 2.5 3.6 5 0.2 2.1 1.2 0.5 3.2 3.5 1.9 1.2 1.6 2.6-3.7 6.6-4.3 2.6 2.2 0.5 3 3.7-1.4 1.9 1.5 6-5.1 1.4 0.5 1.2-1.5 5.2 0.7 4-1.9-0.3-2.3 2.2-5.3 5 1.8 0.9 0.9 3.7-1.3 2.2 2.6 0.1 3.2 5.2 1.4-0.8 3.1 2.3 0.6 3.1 2.5 1.4-4.5 3.4-3.3 1.2 1.3 3-1.6 4.9 2.3 1.2-2.7 3 0.1 1.7-7.4 1.5-1-0.4-4.6 1-1.3 3.5-1 1-4.5 4.6 1 2.2-4.6 4.3 0.6 0.5 1.9 1.6-0.2 1.7 0.7 0.9-1.9-1.9-1.4-0.5-2.5 2.9-2.7 2.9-1.5 3.3 1.9-1.5-3.8 0.9-3.4-2.5-0.8-2.3-4.8-1.9-0.8-0.2-1.5 0.8-1.9-0.2-0.2 0.4-1.1-0.1-0.3 3.8-3.4 2.9-1.2 2.3-2.5 4-2.7-1.2-4.2-3.9-3.1-0.4 3.2-2 2.1-5.6-1.5-5.8 1.9-2.1-0.1-3.7-1.9-2.9 1.1-6.3 0.1-2.1-1.5-1.5-3.8-5.9 4-3.8 0.6-4.6-2.5-0.9-1.3-6.1-2.3-4.5-0.4-4.9-1.7-2.1 0.5-3 2.9-1.4-1.1-2.7-2.5 0.1-4.6-2.6-1.4-3 0.5-6.3 3.2-2.4-0.5-2.3-1.4 0.3-2.4-4.9-0.2-2-2.9-4.2-2.1-2 0.6-3.6-1.5 1.5-5.8-2.1-4.1-10.3-1.8-0.7-2-4.8-2.1-2.5 2.7-5.6 0.3 0.9 3.1 1.4 2.1 2.6 3.4-0.9 3.1 2.6 1.3 0.4 5.2 6 2.9 2.1 4.1 2.7 1.7-4.2 1.1-5-1.1-1.9 2.7-4.2 1.6-0.2 2 7.6 2.3 0.6 3.8-2.7 1.5-1 4 7.3 5.2 1.7-0.4 3.6 2.5 4.7 3-0.8 2-1.3 1.8-6.7-2.1-0.5 2.5-3.4-0.1-2-2-2 1.2 0.2 1.9-4.5 2.6-2.6 4.2-2.1 1.2-1.1-0.5-2.8 2.4-3.4 1-5.7 4.2 0.1 5.8 1.3 7.6 2.9 1.5 1.2 3.1-0.2 3z","Jharkhand":"M482.1 507.8l3 1.5 2.5 3.3 3 1.2 4.1-0.3 3.2-2.5 6.5 0.2 1.9-1.1 4.4 0.3 3.5-1.4 0.2 7.6-1.6 4.3 4.7 1.7 1.7 1.9 1.2-2.3 3.6-2.6 8.7 3.5 2-0.6 1 2.9 3.5 0 3.4-4.2 0.7-2.5-1.8-1.8 1.7-2.9-0.4-3-1.6-1.9 3.2-2.3 1.5 2.3 5 1.2 2.3 3.2 2.2 1.1 2-1 1.8 1.6 5.2 2.6 3.2-3.5 0.4-2.4-2.5-0.9 1.1-1.9-1-2.9-3.3 0-0.6-2.7-2.4-1.9-4.3-2.4 0.5-4.5 2-2.2-7.8-0.1-6.1-4.8-4.7-0.7-2.1-3.4 2-2.7-0.7-2.6 0.8-1.8 4.7-0.5 1.2-2.2 2.3 0.2 0.6 3 4 1.9 1.7-4 3.6-3.4 6.9-2.1 2.7 0 0.7-2.2-0.7-2.2 3.5-1.6 5.1 2.3 1.4-1.4 3.1-0.1 1.8-1.5-1.8-3.9 3.1-0.4 3.2 1.8 5.7-6.1 0.3-3 2-0.2 2.9-4-0.3-6.6 3 0.5 0.6-5.1-2.2-0.8 1.6-3.6 2.1-2.3-0.2-1.7-4.8-3.8-0.4-1.9-0.1-3.4-2.1-0.3-0.5-1.9-4.3-0.6-2.2 4.6-4.6-1-1 4.5-3.5 1-1 1.3 0.4 4.6-1.5 1-1.7 7.4-3-0.1-1.2 2.7-4.9-2.3-3 1.6-1.2-1.3-3.4 3.3-1.4 4.5-3.1-2.5-2.3-0.6 0.8-3.1-5.2-1.4-0.1-3.2-2.2-2.6-3.7 1.3-0.9-0.9-5-1.8-2.2 5.3 0.3 2.3-4 1.9-5.2-0.7-1.2 1.5-1.4-0.5-6 5.1-1.9-1.5-3.7 1.4-0.5-3-2.6-2.2-6.6 4.3-2.6 3.7-1.2-1.6-3.5-1.9-0.5-3.2-2.1-1.2-5-0.2-2.5-3.6-2.2 3.1-1.9 0.5-4.7 1-6.6-0.7-3.1 0.9-0.5 6 0.9 1.6-2.5 5.5 3.1 0.6 2.6 3.4 1.6 3.8 4.1 1.4 2.1 7 4.9 1.3 2.4-2.2-0.1 4.4-1.5 3.9 3.4 1.7-1.1 5.3 0.8 1.8 3.4 4.4 6 0.1 0.7 1.7-2.3 2.5-0.9 2.6-1.6 2.6-2.7 1.8-2-0.1-2.2 2.2z","Ladakh":"M262.8 141.2l1.3 3.3 2 1.4 1.6 3.4 2.3 1.4 4.2 0.3 3.7 3.7 2 2.1 2-2.3 1.9 0.9 4.1-3.1 4.2-1 2.1 2.2 3.8 6.6-0.5 1.3 2.9 2.5 2.5-0.4 1.4-1.8 2.3 0.6 5.1-3.3 0.5 4.9-2.8 1.7 2.6 1.7 1.8-2 6.2-2.6 2.9 0 0.6 3.4 2.4 4.3 3.8 3.5 1.5-1.7 2.5 0.1 0.6-3.3 1.8-0.2 3.8-4 3.9 2.2 5.4-7.4-1.8-1.7-4.4-6.2-1.4-4.5 2.4-6.2-6.5-1.4-3.9 0.2-3.7-1.6-1.7-3.6-0.6-5 2.3-1.4 3.5-0.3-1.8-5.2-1.4-1.5-2.8-6.2 3.4-2.8 3.5 0.9 1.9-0.9 4.8 0.6 4.2-3.6 0.4-2.6 2.5-2.8-2.5-7.1 2.5-0.9 6.2 0.6-0.6-5.2 2.5-2.3 2.6 0.3 3.8-1.1 0.1-4.3 3.1-6.4 0.2-6.1 1.3-1.9 3.1-9.3-1-5-5.6-2.7-3.3-5.9-3.9 2-13.6-4.1-1.3-3.8-4.9 0.6-0.7 3.5-1.9 1.9-3.4-0.5-1.8-1.6-4.2 1.3-4.7-0.1-4.4 3.6-3-0.9-1.1 1.9-3.5 0.5-2.2 1.9-1.9 4.8-2.8-1.6-2.3 0.5-2 3.8-2.5-1.7-2.9 1.4-3.4 0.3-5.3-1.8 0.9-2.1-1.1-3-7.9-3-1.5-2.3-5.5 0.5-3.8-2.2-2.6-4.1 2.3-3.5-2.5-1.3-2.3-3.8-1.3 0.7-3.6-1.7-1.5-3.6-2.4-2-2.9 0.5-5.5-4.8-4.7-1-5.2-3.3-4-6.5-4.3-1.8-1.5-5.6-2.3-0.8-0.1-2.8-4.1 0.7-3.5 3.4-2.4-1.1-2.8 2.6-2.5-4.4-3.2 0.1-0.8-2.2-3.7 1.3-1.7 2.1-3.1-0.1-5.1 3.9-2.7-0.6-0.8 2.3-2.7 1.3-5.4-3.3-5.7-0.7 1.1 3 4.2 1.8-1.7 2.6-3.2 1.3-7.9-2.3-3.8 1.4-5.7 0.7-0.5 2.9-3.6 5.8-3.4 0.5 0.1 2.1-3.2 2.9-5.6 1.8-1.9 7 1.9 1.7-1.7 4.2 4.7 3 6.4-1.7 0.7 1.3 4.9-1.4 2 1.6-0.6 4.5 8.3 5.7 6.8-0.2 4.7 1.7 0.2 2.4-2.8 3.8 0.9 5.2 1.9-1 10.7 5.4 3.2 2.2 3.9-0.8 3.2-1.8 3.1 3.6-0.7 5.1-3.3 0.7-1.4 1.9-2.8 0.6 7.4 0.5 1.1 1.3 4 2.4 5.9 0.2 2.8 1.5 3.5-0.8 3.2 0.7 3.5 3.5-1 3.6 1.6 1.6 0.3 1 0.9 2.9 2.5 1.8 3 1.3 2.7 1.3 5.5 6.7 4.7-0.7 0.8 2.5 3.7 4.9 2.8 1.8 0.3 3.7 1.1 2.5 5.8 2.1z","Jammu and Kashmir":"M183.2 73.9l-2.4 1.8 0.1 4-3.2 3.6-6.5 2.1-4 7.3-5.2 0.5-1.7 7.3 3.1 5.5-0.2 2.8 1.1 5.8 2 3.8-0.9 3.8 1.2 2.3-1.2 3.3 1.9 1.8-1.8 8.3 2.8 4.8-0.8 4.3 1.8 0.1 4.3 2.8 3.9 0.8 3.1 2.8 3.5 1 6.3 4.5 1.9-1.2 2 1.6 4.4-1.5-0.6 6.3 1.3 4.2 5.7 0.2 0.6-1.2 1.7 2.6 4.9-0.4 3 1.5 4.1 2.6 5.2 1.3 2.5-2.5 2.7-0.4 1.3-2.2 3.3-2.1 2.5-4.4 0.1-4.1-3.7-4.9 1.5-1.6 3.1 2 4.1-3 0.7-1.8 3.4-0.5 2.1-2.9 3.6-3.1 4.8-0.8 2.3 1.8 3.1-0.7 0.8-2.6-8.3-9.5-5.8-2.1-1.1-2.5-0.3-3.7-2.8-1.8-3.7-4.9-0.8-2.5-4.7 0.7-5.5-6.7-2.7-1.3-3-1.3-2.5-1.8-0.9-2.9-0.3-1-1.6-1.6 1-3.6-3.5-3.5-3.2-0.7-3.5 0.8-2.8-1.5-5.9-0.2-4-2.4-1.1-1.3-7.4-0.5 2.8-0.6 1.4-1.9 3.3-0.7 0.7-5.1-3.1-3.6-3.2 1.8-3.9 0.8z","Himachal Pradesh":"M262.9 224.7l2.8 1.2 1.4-1 3.3 5.3 4.3 2.3 0.1 2.8-1.5 1.4 2.7 2.7 5.9 2.1 3.6-0.6 1.7 2.3-0.1-0.9 7.3-3.6 0.1-1.9-3.5-7.1 3.1-3.2 0.7-6.2 1.1-2.7 3.1-2.4 4.1-0.4 4.3-1.5 2-1.9 1.7-0.1 3.5 3.1 3.8-1.1 1.9 1.2 4.1-0.1 2.4 3.5 3.7-0.4-0.7-2.3-3.1-3.8-2.8-0.8-1.2-2.1 1.4-2.8-1.9-3.2 3.4-2.6-2.5-2.4-1.8-3.5 2.3-7.8-3.2-3-2.5-2.7 0.5-2.1-3.9-2.3 0-2.5 1.6-2.4-2.4-1.3-1.7-2.6-2.6-1.7 2.8-1.7-0.5-4.9-5.1 3.3-2.3-0.6-1.4 1.8-2.5 0.4-2.9-2.5 0.5-1.3-3.8-6.6-2.1-2.2-4.2 1-4.1 3.1-1.9-0.9-2 2.3-2-2.1-3.7-3.7-4.2-0.3-2.3-1.4-1.6-3.4-2-1.4-1.3-3.3-0.8 2.6-3.1 0.7-2.3-1.8-4.8 0.8-3.6 3.1-2.1 2.9-3.4 0.5-0.7 1.8-4.1 3-3.1-2-1.5 1.6 3.7 4.9-0.1 4.1-2.5 4.4 2.9 4.2-1.8-0.1-3.1 3.9-4.1 1.3 0.7 4-1.7 1.6-0.1 0.4 1.7 0.1 7.7 4.5 1.6 3.4 0 2.7 1.7 5.2 3.1 4.8 2.4 6.9 2.7-0.2 3.1-3.7 1.2 3.1 2 2 2.8-0.2 1.7 2.3-0.7 7.4 3.3 2.1z","Punjab":"M194.7 258.4l3.6 1.1 1.8-2.3 3.2-0.6 3.6 1.5 2.1 2.8 3.6 1.3 2.2-0.4 1.6 3.2-2.3 2.9 4.1 3.8 1.4-4.8 3.4-3.9 3.7 2.4 4.2-2.6 1.7-0.3 5.1 3.3 3.1-0.7 1.6-2.2 3.4-1-1.2-3 2.5-5.7 4.7-1.9 1.7 1.6 3.3-0.1 1.9-1.6 0.1-0.1-2.4-3.2 4.5-2.9 1.1-3.6 4.9 0.1-0.3-0.6 0.3-0.6 0.5-5.3-2.9-2.4-2.8-0.4-0.9-2.5 3.9 0.3 0.3-2.8-2.1-2.5-1.4-1.2-3.3-2.1 0.7-7.4-1.7-2.3-2.8 0.2-2-2-1.2-3.1-3.1 3.7-2.7 0.2-2.4-6.9-3.1-4.8-1.7-5.2 0-2.7-1.6-3.4-7.7-4.5-1.7-0.1 0.1-0.4 1.7-1.6-0.7-4 4.1-1.3 3.1-3.9 1.8 0.1-2.9-4.2-3.3 2.1-1.3 2.2-2.7 0.4-2.5 2.5-5.2-1.3 1.2 2.7-0.1 3-6.2 4.3-1.6-0.6-3.3 1.6-3-0.3-3.3 2.9-4.1 1.4-3 3-0.3 2.9-1.7 0.7 3.3 8.5 1.2 1.5-3 3.2-1.2 8.2 5.4 0.1 0.5 2-3.4 1.2-7 5.1-4.5 7.2-7.6 7.2 0 2.1-2.6 2.2 2.5 3.1 0.2 2.7 0.2 2.6-2.2 2.4-0.3 2.6 12.3 0.8 4.5 0.2z","Uttarakhand":"M287.1 242.3l2.5 0 1.9 2.6 7.2 3-3 4.5-1.8 0.6-2.6 7.3 3.2 7.4 3.2-1.4 2.9 4.6 3.3-2.5 2.2-2.9 4-2.1 5.3 2.5 0.7 2.9 2.5 2.9 5.6 3.2 3.8 1-2.3 3.1-2.8 2.8 3.6 2.1 1.5 3 1.5-0.5 1.8-1.2 3.6 1.8-0.3 1.6 3.5 2.7 4.4 1.3 0.6 1.9 4.9 1.8 2.9-0.3 4.2-1.1 4 5.6 2.4-0.9 1-3 0.3-3.6 1.3-1.3 0.8-4.2 3.5-2.9 1.7-4-2.3-4.9 3.1-2.4 2-2.9-1.2-5 2-2.3 3.6-1.5 1.5-3.7 2.2 0 2.6-3.3 5.1-4.3 3.5-1.3-1.4-2-5.9-1.9-2.9-3.3-3.1-1.9-2 0.8-3.7-2.7-6.2-2 1.1-5.7-2.3-2.2-2.2 0.6-1.4-1.9-5-2.5-0.8-1.9-4-0.3-3.9 1.6-2.9-3.5-3.1-1.5-2.6-2.1-0.7-2.9-2.2-1.5 0.3-2.5-2-1-0.9-2.6-2-0.8-1.9 2.7-2 0.5-1.8 2.9 3.1 3.8 0.7 2.3-3.7 0.4-2.4-3.5-4.1 0.1-1.9-1.2-3.8 1.1-3.5-3.1-1.7 0.1-2 1.9-4.3 1.5-4.1 0.4-3.1 2.4-1.1 2.7-0.7 6.2-3.1 3.2 3.5 7.1-0.1 1.9z","Chandigarh":"M264.7 230l-3.9-0.3 0.9 2.5 2.8 0.4z"},"d":{"br":"M350.9 296l-2.9 0.3-4.9-1.8-2 5-1.6 0.3-2.2 2.9-0.9 3-3.9 2.2-3.1 2.9 2.6 1.4 1.3 5.6 2.2 1.1 7.6 0.5 2.2 1.7 0.2 3.6 3-2.3 3-5.8-0.2-1.9 2.3-4.3 0.3-2.4-4.9-4.7 2.2-3.8z","kv":"M188.4 85.4l-4.9 3.8-5.5-0.1-0.2 3.8-2.3 4.8-2.5 0.9-1.5 2.7 5.4 0.6 1.7 2.8 0.2 2.6-2.1 1.7-1.2 2.8 1.9 1.7 8.8-0.2 5.1 4.1 1.2 5.7 2.7 2.5-0.9 3 1.8 3.3 1.6 0.4 2.6-1 2.6 2.1 6.8-1.2 3.9-2.1 7 7.1 2.8-1.4-0.5-3.6 2.2-3.7-0.2-4.1-3.9-6.8 1.6-5 2.3-0.2 0.2-2.6 2-2.9-3-1.3-2.5-1.8-0.9-2.9-0.3-1-1.6-1.6 1-3.6-3.5-3.5-3.2-0.7-3.5 0.8-2.8-1.5-5.9-0.2-4-2.4-1.1-1.3z","fz":"M211.4 216.2l-3.4-0.2-6.8 1.2-1 1.6-3.4 1.2-7 5.1-4.5 7.2 6 2.6 2.6-1.8-0.9-2.9 4.6-3.2 4.5 0.9 4.1 2.8 1.4-5.6 3.8-1.9 0.5-3.5 1.6-1.5z"},"p":{"ks":[203.0,111.2],"ch":[263.0,230.9],"br":[343.3,312.6],"fz":[197.2,223.8],"dl":[274.2,304.1]}};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PH=()=>innerWidth<=760;
+/* tappable list: fills box with buttons, calls render on select */
+const tabs=(box,items,html,render,start=0)=>{const b=$(box);b.innerHTML=items.map((x,i)=>`<button type="button">${html(x,i)}</button>`).join('');const bs=[...b.children];
+  const set=i=>{bs.forEach((e,j)=>{e.classList.toggle('on',i===j);e.setAttribute('aria-pressed',i===j)});render(items[i],i)};bs.forEach((e,i)=>e.onclick=()=>set(i));set(start);return set};
+
+/* health challenges */
+$('#hb').innerHTML=[['High blood pressure',18],['Perceived stress',17.7],['Ischemic heart disease',8.6],['Diabetes',3.5]].map(([n,v])=>`<div class="r"><span>${n}<b>${v}%</b></span><div class="tr"><i style="width:${v*5}%"></i></div></div>`).join('');
+const tRK=tabs('#rk',[['Lifestyle diseases','Studies on middle-aged Army personnel link poor dietary patterns to a rising prevalence of lifestyle diseases.'],['Cardiovascular disease','Irregular meal patterns, limited access to balanced nutrition and high stress elevate hypertension, heart disease and diabetes risk.'],['Metabolic disorders','Obesity, insulin resistance and dyslipidemia significantly raise the risk of heart disease and diabetes.'],['Musculoskeletal disorders','Long marches and heavy loads frequently result in back, neck and joint problems.'],['Mental health challenges','Stress, isolation, traumatic events and family separation contribute to anxiety, depression, PTSD and increased alcohol use.'],['Nutrition issues','Over-reliance on tinned food and vitamin and mineral deficiencies affect personnel, especially in extreme environments.']],x=>x[0],x=>$('#rd').innerHTML=`<h3>${x[0]}</h3><p>${x[1]}</p>`);
+
+/* program */
+tabs('#st5',[['ABHA Bio-AI camp for the battalion','On-site camps register blood work against ABHA IDs.'],['Bio-AI reports with disease risk profile','A personalised disease risk profile for each soldier.'],['Personalised nutrition and doctor consultation','Nutritionists and physicians guide every soldier.'],['Monthly AI-based monitoring','Ongoing tracking flags change early between camps.'],['Consolidated reports to the CO','Battalion-wide readiness reports delivered directly to the Commanding Officer.']],(x,i)=>`<i>${i+1}</i>${x[0]}`,x=>$('#pdd').innerHTML=`<h3>${x[0]}</h3><p>${x[1]}</p>`);
+
+/* comparison */
+$('#cmp').innerHTML=[['Affordability',0],['Compliance',1],['Disease risk predictions',0],['Metabolic insights',0],['Physiological blood marker analysis',0],['Doctor recommended',0]].map(([n,o])=>`<tr><td>${n}</td><td class="us"><span class="ok">Yes</span></td><td><span class="${o?'ok':'no'}">${o?'Yes':'No'}</span></td></tr>`).join('');
+
+/* solutions */
+const tSL=tabs('#sl',[['Personalized Bio-AI health reports',['Bio-AI processes test results, providing personalized insights for informed health decisions.']],['Comprehensive blood tests',['Diagnostic tests cover a wide range of parameters, promoting early detection through Bio-AI health camps.']],['Blood pressure monitoring',['Regular monitoring helps detect hypertension early and supports tailored treatment plans.']],['Nutrition consultation',['Personalized guidance from nutritionists to support balanced diets and optimize health goals.','Plans are built around the diverse, demanding routines of personnel, so they receive the right nutrients to fuel performance, recovery and overall wellbeing.']],['1:1 doctor consultations',['Expert consultations addressing musculoskeletal issues to ensure peak performance.','Each participant receives professional medical advice and care tailored to their specific needs.']],['Orthopaedic consultations',['An orthopaedic surgeon on site for joint, back and training injuries caused by long marches and heavy loads.']],['Meal plan review',['A review of current mess and canteen meal plans, with recommended changes based on what the reports show.']],['Optional add-ons',['A stress test, audiometry or hearing test, and a dental check up can be added to any camp.']]],x=>x[0],x=>$('#sd').innerHTML=`<h3>${x[0]}</h3>`+x[1].map(p=>`<p>${p}</p>`).join(''));
+$$('#seg button').forEach(b=>b.onclick=()=>{$$('#seg button').forEach(c=>c.classList.toggle('on',c===b));$('#phi').src=`img/m/${b.dataset.i}.webp`});
+
+/* project reach map */
+const ST=[
+ {id:'ks',n:'Kashmir',s:'Jammu and Kashmir',v:250,k:3.3,z:-78,lx:-16,a:'end',d:'Kashmir region, Jammu and Kashmir'},
+ {id:'ch',n:'Chandigarh',s:'Chandigarh',v:250,k:18,z:42,lx:16,a:'start',d:'Union Territory. Headquarters, Western Command'},
+ {id:'br',n:'Bareilly',s:'Uttar Pradesh',v:250,k:4.2,z:50,lx:16,a:'start',d:'Bareilly district, Uttar Pradesh'},
+ {id:'fz',n:'Firozpur',s:'Punjab',v:250,k:5,z:-50,lx:-16,a:'end',d:'Firozpur district, Punjab. Major cantonment, Western Command formations'},
+ {id:'dl',n:'Delhi',s:'Delhi',v:80,k:6,z:-40,lx:-16,a:'end',d:'National Capital Territory'}];
+const REG={ks:MAP.d.kv,br:MAP.d.br,fz:MAP.d.fz,ch:MAP.s.Chandigarh,dl:MAP.s.Delhi};
+const mp=$('#mp'),mg=$('#mg');
+const SN=[['Punjab',232,212],['Haryana',244,284],['Himachal Pradesh',280,192],['Uttarakhand',345,250],['Uttar Pradesh',370,360],['Rajasthan',150,350],['Ladakh',290,90],['Jammu',205,155]];
+mg.innerHTML=Object.entries(MAP.s).map(([n,d])=>{const h=ST.find(s=>s.s===n);return `<path class="st${h?' hs':''}" fill-rule="evenodd" d="${d}"${h?` data-s="${h.id}"`:''}/>`}).join('')+ST.map(s=>`<path class="rg" fill-rule="evenodd" d="${REG[s.id]}" data-s="${s.id}"/>`).join('');
+$('#pins').innerHTML=ST.map(s=>`<g class="pin" data-s="${s.id}" role="button" tabindex="0" aria-label="${s.n}, ${s.v} personnel"><circle r="24" fill="transparent"/><circle class="o" r="8"/><circle class="c" r="6.5"/><text class="n" x="${s.lx}" y="0" text-anchor="${s.a}">${s.n}</text><text class="q" x="${s.lx}" y="19" text-anchor="${s.a}">${s.v} personnel</text></g>`).join('');
+$('#sn').innerHTML=SN.map(s=>`<text>${s[0]}</text>`).join('');
+$('#stn').innerHTML=ST.map(s=>`<button type="button" data-s="${s.id}"><b>${s.n}</b><em>${s.v}</em><span class="d">${s.d}. ${(s.v/10.8).toFixed(1)}% of total personnel.</span></button>`).join('');
+const W=810,H=720,F=.66,HOME={k:F,x:MAP.w/2,y:500};let view={...HOME},raf,sel=null;
+function paint(){const {k,x,y}=view,tx=W/2-x*k,ty=H/2-y*k;mg.setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);
+  $$('#pins .pin').forEach((g,i)=>{const p=MAP.p[ST[i].id];g.setAttribute('transform',`translate(${p[0]*k+tx} ${p[1]*k+ty})`)});
+  $$('#sn text').forEach((t,i)=>{const a=SN[i][1]*k+tx,b=SN[i][2]*k+ty;t.setAttribute('x',a);t.setAttribute('y',b);
+    const near=ST.some(s=>{const p=MAP.p[s.id],px=p[0]*k+tx,py=p[1]*k+ty,dx=(a-px)*(s.a==='end'?-1:1);return dx>-90&&dx<250&&Math.abs(b-py-8)<40});
+    t.style.display=near||a<70||a>W-70||b<24||b>H-14?'none':''})}
+function fly(to){cancelAnimationFrame(raf);const a={...view},t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden){view={...to};paint();return}
+  const step=t=>{const u=Math.min(1,(t-t0)/900),e=u<.5?4*u**3:1-((2-2*u)**3)/2;const k=a.k*(to.k/a.k)**e,q=Math.abs(to.k-a.k)<1e-6?e:(1/a.k-1/k)/(1/a.k-1/to.k);
+    view={k,x:a.x+(to.x-a.x)*q,y:a.y+(to.y-a.y)*q};paint();if(u<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function pick(id){sel=id;const s=ST.find(q=>q.id===id);mp.classList.toggle('pick',!!s);
+  $$('#stn button').forEach(b=>{b.classList.toggle('on',b.dataset.s===id);b.setAttribute('aria-pressed',b.dataset.s===id)});
+  mg.querySelectorAll('[data-s]').forEach(p=>p.classList.toggle('cur',p.dataset.s===id));
+  $$('#pins .pin').forEach((p,i)=>{const c=p.dataset.s===id;p.classList.toggle('cur',c);p.querySelectorAll('text').forEach(e=>e.setAttribute('x',c?ST[i].z:ST[i].lx))});
+  $('#all').style.visibility=s?'visible':'hidden';
+  fly(s?{k:F*s.k,x:MAP.p[id][0],y:MAP.p[id][1]}:HOME)}
+$$('#stn button').forEach(b=>b.onclick=()=>pick(sel===b.dataset.s?null:b.dataset.s));
+mp.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)pick(t.dataset.s)});
+$('#pins').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pick(e.target.closest('[data-s]').dataset.s)}});
+$('#all').onclick=()=>pick(null);paint();pick(null);
+
+/* panel */
+const tCG=tabs('#cg',[['Lipid profile','Cholesterol Total|HDL Cholesterol Direct|Triglycerides|Non-HDL Cholesterol|CHOL/HDL Ratio|LDL Cholesterol Calculated|VLDL Cholesterol|LDL/HDL Cholesterol|HDL/LDL Ratio',9,'Long duty hours and high stress raise heart risk early. Cardiac events are a leading cause of on duty deaths in uniformed services, often in personnel who look fit.'],['Liver function tests','Albumin|Alkaline Phosphatase|Bilirubin Direct|Bilirubin Total|GGPT|Proteins Serum|SGOT (AST)|SGPT (ALT)|Bilirubin Indirect|Globulin|A/G Ratio|SGOT/SGPT Ratio',12,'Mess and canteen diets and frequent painkiller or supplement use strain the liver. Early detection stops fatty liver from progressing.'],['Kidney function tests','BUN|Calcium Total|Chlorides|Creatinine|Sodium|Urea|Uric Acid|BUN/Creatinine Ratio|Urea/Creatinine Ratio|EGFR|Phosphorus|Potassium',12,'Heavy gear, heat and long operations cause dehydration. Intense training and protein supplements can strain the kidneys and raise uric acid.'],['Iron profile','Iron|TIBC|Transferrin Saturation|Ferritin',4,'Low iron cuts oxygen delivery to muscles, so endurance on marches, drills and long operations drops before personnel notice.'],['Thyroid profile','Tri-iodothyronine (T3)|Thyroxine (T4)|TSH-Ultrasensitive',3,'Explains unexplained fatigue, weight gain or palpitations that are often mistaken for poor fitness or low motivation.'],['Complete haemogram','Hemoglobin|MCH|MCHC|MCV|PCV|Platelet Count|WBC Total|RDW|Neutrophils|Eosinophils|Lymphocytes|Monocytes|Basophils|RCC and related indices',33,'Flags infections picked up on field deployments, anaemia, and low platelets, a key bleeding risk for personnel exposed to injury.'],['Diabetes profile','Glucose Random|HbA1C',2,'Night duty and disrupted sleep raise blood sugar risk. HbA1C catches prediabetes years before symptoms, while it is still reversible.'],['Vitamins panel','Vitamin D|Vitamin B12',2,'Night duty and indoor shifts limit sunlight. Low vitamin D drives stress fractures, a top training injury, and low B12 slows reaction time and focus.'],['Muscle recovery and health','Creatine Phosphokinase (CPK)|Lactate Dehydrogenase (LDH)',2,'Shows muscle damage after intense drills, helping instructors spot overtraining and severe muscle breakdown before it becomes an emergency.']],x=>`<b>${x[2]}</b><span>${x[0]}</span>`,x=>$('#cd').innerHTML=`<h3>${x[0]}</h3><p class="sm" style="font-size:16px;margin-top:4px">${x[2]} parameters</p><p class="why"><b>Why it matters</b>${x[3]}</p><ul>${x[1].split('|').map(p=>`<li>${p}</li>`).join('')}</ul>`);
+
+/* case studies */
+$('#fb').innerHTML=[['Low vitamin D',626,94],['Increased hsCRP',419,71],['Increased oxidative stress',324,49],['Reduced eGFR',293,44],['Increased NAFLD risk',271,41],['Low vitamin B12',209,31],['Increased diabetes risk',100,15]].map(([n,c,v])=>`<div><span>${n} <small>(${c})</small></span><i><u style="width:${v}%"></u></i><b>${v}%</b></div>`).join('');
+const C4=['#33D8D1','#E3B34D','#E8813A','#CC203B'],L4=['Healthy','Increased','High','Very high'];
+tabs('#db',[['Overall metabolic',24.1,61.1,14.8,0],['NAFLD',25.6,53.8,10.3,10.3],['Hypertension',18.8,58,11.6,11.6],['Dyslipidemia',37.3,20,13.3,29.4],['Oxidative stress',46.1,43.4,7.9,2.6],['Cardiac',64.9,27,5.4,2.7],['Diabetes',83.3,13.9,2.8,0],['Obesity',89.2,8.1,1.3,1.4]],x=>`<span>${x[0]}</span><span class="bar">${x.slice(1).map((v,i)=>v?`<i style="width:${v}%;background:${C4[i]}"></i>`:'').join('')}</span>`,x=>$('#k4').innerHTML=L4.map((l,i)=>`<div style="--c:${C4[i]}"><span>${l}</span><b>${x[i+1]}%</b></div>`).join(''));
+tabs('#dt',[['Key findings','Significant dyslipidemia and early-stage hypertension across several personnel. Strong physical activity was offset by sleep deprivation and widespread vitamin D deficiency. Average metabolic risk score: 35.7.'],['Recommendations','Phased plan covering clinical referrals, nutrition and sleep interventions, smoking cessation, and quarterly biomarker monitoring.'],['Outcome','Biomarker screening combined with Bio-AI analytics and lifestyle intelligence enables proactive, data-driven preventive healthcare that improves operational readiness and long-term wellbeing.']],x=>x[0],x=>$('#dtb').textContent=x[1]);
+tabs('#ft',[['Key insights','High activity levels lowered obesity and diabetes risk, but inadequate sleep drove cortisol, insulin resistance and hypertension. Tobacco use and vitamin D deficiency further elevated cardiometabolic risk.'],['Body composition','54% are overweight or obese, concentrated in the 36 to 40 age bracket. Given elevated triglycerides, this weight likely carries metabolic risk, not just muscle.'],['Outcome','Combining biomarker screening with Bio-AI analytics and lifestyle intelligence enables proactive, data-driven preventive healthcare that improves workforce readiness and long-term wellbeing.']],x=>x[0],x=>$('#ftb').textContent=x[1]);
+
+/* app and dashboards */
+const tAP=tabs('#apt',[['Book','Camp slot, health questionnaire and live sample status, all tracked in the app.',[['app-scheduled.webp','Camp scheduled'],['app-questionnaire.webp','Health questionnaire'],['app-sample-collected.webp','Sample collected']]],['Understand','Bio age, a risk score for each lifestyle disease, and a body map of every system.',[['app-home.webp','Bio age and wins'],['app-risk-list.webp','Risk analysis'],['app-cura-bio.jpg','Body systems view']]],['Act','Book a doctor slot, then ask CURA, the AI health companion, about any result.',[['app-consult-slot.webp','Doctor consultation'],['app-cura-insights.jpg','Ask CURA'],['app-ai-chat.webp','CURA chat']]]],x=>x[0],x=>{$('#apd').textContent=x[1];$('#phs').innerHTML=x[2].map(([f,c])=>`<figure><div class="ph2"><img src="img/m/${f}" alt="App screen: ${c}"></div><figcaption>${c}</figcaption></figure>`).join('')});
+const shot=(box,img,txt,list)=>tabs(box,list,x=>x[0],x=>{$(img).src='img/m/'+x[1];$(img).alt=x[0];$(txt).textContent=x[2]});
+const tHR=shot('#hrt','#hri','#hrd',[['Overview','hr-top.webp','Participation, overall risk and the share of personnel in each risk band, at a glance.'],['Disease deep dive','hr-deep.webp','Risk for each condition, such as type 2 diabetes, hypertension and NAFLD, split by gender, with a written insight.'],['Sleep','hr-sleep.webp','Sleep hours per night across the unit, with the concern and a recommended action.']]);
+$$('.s .h').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n,l;while(n=w.nextNode())if(n.nodeValue.trim())l=n;if(!l)return;const m=l.nodeValue.match(/^([\s\S]*?)(\S+)(\s*)$/);if(!m)return;if(/^\W+$/.test(m[2])){const p=l.previousSibling;if(p&&p.nodeType===1)p.classList.add('r');return}const s=document.createElement('span');s.className='r';s.textContent=m[2];l.nodeValue=m[1];l.after(s)});
+
+/* auto cycle: health challenges, solutions, app, dashboard and screening step through their options */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=5000;
+const AU=[['#rk',tRK,'#rd'],['#sl',tSL,'#sd'],['#apt',tAP,'#phs'],['#hrt',tHR,'#hri'],['#cg',tCG,'#cd']].map(([s,f,c])=>({box:$(s),f,c:$(c),sec:$(s).closest('.s'),i:0}));
+let tmA=null,actA=null;
+function tick(a,i,now){const n=a.box.children.length;a.i=(i+n)%n;clearTimeout(tmA);const go=()=>{a.f(a.i);a.c.classList.remove('fo','fx');void a.c.offsetWidth;a.c.classList.add('fx');tmA=setTimeout(()=>tick(a,a.i+1),DUR)};if(now)go();else{a.c.classList.remove('fx');a.c.classList.add('fo');tmA=setTimeout(go,500)}}
+function autoRun(){const a=AU.find(x=>x.sec===S[cur]);if(a===actA)return;clearTimeout(tmA);AU.forEach(x=>[...x.box.children].forEach(b=>b.classList.remove('run')));actA=a;if(a&&!RM&&!PH())tick(a,0,true)}
+AU.forEach(a=>a.box.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&a===actA&&!RM&&!PH())tick(a,[...a.box.children].indexOf(b),true)}));
+addEventListener('load',()=>['app-scheduled.webp','app-questionnaire.webp','app-sample-collected.webp','app-home.webp','app-risk-list.webp','app-cura-bio.jpg','app-consult-slot.webp','app-cura-insights.jpg','app-ai-chat.webp','hr-top.webp','hr-deep.webp','hr-sleep.webp'].forEach(f=>{const im=new Image();im.decoding='async';im.src='img/m/'+f}));
+
+/* deck engine */
+const S=$$('.s');let cur=0;
+function show(){S.forEach((s,i)=>s.classList.toggle('on',i===cur));const s=S[cur];$('#vp').classList.toggle('dk',s.classList.contains('dk'));
+  $('#ctr').textContent=`${cur+1} / ${S.length}`;autoRun();$('#pv').disabled=!cur;$('#nx').disabled=cur===S.length-1;$('#nt').textContent=s.dataset.notes;
+  $$('#gl button').forEach((b,i)=>b.classList.toggle('on',i===cur));$$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur?'step':'false')});
+  if(!PH()&&location.hash!=='#slide-'+(cur+1))try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}}
+function jump(i,now){cur=Math.max(0,Math.min(S.length-1,i));show();const v=$('#vp');if(PH())S[cur].scrollIntoView();else S[cur].scrollIntoView({block:'start',behavior:now?'instant':'smooth'})}
+$('#vp').addEventListener('scroll',()=>{if(PH())return;const v=$('#vp'),m=v.getBoundingClientRect().top+v.clientHeight/2;let i=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<=m)i=k});if(i!==cur){cur=i;show()}},{passive:true});
+$('#nx').onclick=()=>jump(cur+1);$('#pv').onclick=()=>jump(cur-1);
+$('#gl').innerHTML=S.map((s,i)=>`<button type="button"><b>${i+1}</b>${s.dataset.title}</button>`).join('');
+$$('#gl button').forEach((b,i)=>b.onclick=()=>{$('#grid').classList.remove('on');jump(i)});
+$('#dots').innerHTML=S.map((s,i)=>`<button type="button" title="${s.dataset.title}" aria-label="Slide ${i+1}: ${s.dataset.title}"></button>`).join('');$$('#dots button').forEach((b,i)=>b.onclick=()=>jump(i));
+$('#bg').onclick=()=>$('#grid').classList.toggle('on');$('#gx').onclick=()=>$('#grid').classList.remove('on');$('#grid').onclick=e=>{if(e.target.id==='grid')e.target.classList.remove('on')};
+$('#bp').onclick=()=>$('#notes').classList.toggle('on');
+$('#bf').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(PH()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(false){e.preventDefault();const i=ST.findIndex(s=>s.id===sel);pick(ST[i<0?(k==='ArrowDown'?0:4):(i+(k==='ArrowDown'?1:4))%5].id);return}
+  if(false){}
+  else if(false){}
+  else if(/^g$/i.test(k))$('#bg').click();else if(/^p$/i.test(k))$('#bp').click();else if(/^f$/i.test(k))$('#bf').click();
+  else if(k==='Escape')$('#grid').classList.remove('on')});
+function fit(){const v=$('#vp'),t=$('#stage');if(PH())return;const w=v.clientWidth,h=v.clientHeight,z=Math.min(w/1280,h/820);t.style.setProperty('--z',z);t.style.setProperty('--ml',(w/z-1280)/2+'px');}
+$('#vp').tabIndex=-1;if(!PH())$('#vp').focus({preventScroll:true});
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);ro.observe($('#vp'));fit();
+const hash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)jump(+m[1]-1)};addEventListener('hashchange',hash);hash();show();
+}
+</script>
+</body>
+</html>
